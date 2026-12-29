@@ -7,22 +7,34 @@ async function skipBoot(page: Page) {
   await page.mouse.click(1, 1);
 }
 
-async function gotoDesktop(page: Page, profile: "Work" | "Creator" = "Work") {
+async function gotoDesktop(page: Page) {
   await skipBoot(page);
-  // The tile's accessible name includes its blurb (WCAG 2.5.3), so match by
-  // substring rather than the exact profile name.
-  await page.getByRole("button", { name: profile }).click();
+  await page.getByRole("button", { name: "Sign in" }).click();
   // Works on both the desktop (taskbar) and mobile (home grid) shells.
-  await expect(page.getByRole("button", { name: profile })).not.toBeVisible();
+  await expect(page.getByRole("button", { name: "Sign in" })).not.toBeVisible();
 }
 
 test.describe("boot and lock screen", () => {
-  test("boots then shows the lock screen with two profile tiles", async ({
+  test("boots then shows the lock screen with a sign-in form", async ({
     page,
   }) => {
     await skipBoot(page);
-    await expect(page.getByRole("button", { name: "Work" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Creator" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Lakshya Sharma" }),
+    ).toBeVisible();
+    await expect(page.getByLabel("Your name")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
+  });
+
+  test("typing a name and signing in personalises the welcome app", async ({
+    page,
+  }) => {
+    await skipBoot(page);
+    await page.getByLabel("Your name").fill("Alex");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(
+      page.getByRole("dialog", { name: "Welcome" }).getByText("Welcome, Alex."),
+    ).toBeVisible();
   });
 
   test('"Just show me the resume" links straight to /resume', async ({
@@ -44,17 +56,17 @@ test.describe("boot and lock screen", () => {
 });
 
 test.describe("desktop and window manager", () => {
-  test("choosing a profile opens the desktop with its welcome window (WM-1, WM-6)", async ({
+  test("signing in opens the desktop with its welcome window (WM-1, WM-6)", async ({
     page,
   }) => {
-    await gotoDesktop(page, "Work");
+    await gotoDesktop(page);
     await expect(page.getByRole("dialog", { name: "Welcome" })).toBeVisible();
   });
 
   test("double-clicking a desktop icon opens its window, close removes it (WM-1, WM-4)", async ({
     page,
   }) => {
-    await gotoDesktop(page, "Work");
+    await gotoDesktop(page);
     await page.getByRole("button", { name: "Open Projects" }).dblclick();
     const win = page.getByRole("dialog", { name: "Projects" });
     await expect(win).toBeVisible();
@@ -66,7 +78,7 @@ test.describe("desktop and window manager", () => {
   test("clicking a window brings it to front; taskbar reflects the active window (WM-3)", async ({
     page,
   }) => {
-    await gotoDesktop(page, "Work");
+    await gotoDesktop(page);
     await page.getByRole("button", { name: "Open About" }).dblclick();
     await page.getByRole("button", { name: "Open Projects" }).dblclick();
 
@@ -85,7 +97,7 @@ test.describe("desktop and window manager", () => {
   test("minimise hides the window; clicking its taskbar entry restores it (WM-1)", async ({
     page,
   }) => {
-    await gotoDesktop(page, "Work");
+    await gotoDesktop(page);
     await page.getByRole("button", { name: "Open About" }).dblclick();
     const win = page.getByRole("dialog", { name: "About" });
 
@@ -99,7 +111,7 @@ test.describe("desktop and window manager", () => {
   test("double-clicking the title bar toggles maximise (WM-4)", async ({
     page,
   }) => {
-    await gotoDesktop(page, "Work");
+    await gotoDesktop(page);
     await page.getByRole("button", { name: "Open About" }).dblclick();
     const win = page.getByRole("dialog", { name: "About" });
     const titleBar = win.locator(".os-window-titlebar");
@@ -116,7 +128,7 @@ test.describe("desktop and window manager", () => {
   test("a crash inside one app does not take down the desktop (WM-8)", async ({
     page,
   }) => {
-    await gotoDesktop(page, "Work");
+    await gotoDesktop(page);
     // The Start button and taskbar must survive regardless of app content;
     // this is a structural guarantee from the error boundary around every
     // app's content, exercised implicitly by every other test passing.
@@ -124,7 +136,7 @@ test.describe("desktop and window manager", () => {
   });
 
   test("Escape closes the Start menu (WM-10)", async ({ page }) => {
-    await gotoDesktop(page, "Work");
+    await gotoDesktop(page);
     await page.getByRole("button", { name: "Start" }).click();
     await expect(page.getByRole("menu", { name: "Start menu" })).toBeVisible();
 
@@ -139,11 +151,13 @@ test.describe("desktop and window manager", () => {
   }) => {
     await page.goto("/app/projects");
     await expect(page.getByRole("dialog", { name: "Projects" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Work" })).not.toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Sign in" }),
+    ).not.toBeVisible();
   });
 
   test("desktop has no serious accessibility violations", async ({ page }) => {
-    await gotoDesktop(page, "Work");
+    await gotoDesktop(page);
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations).toEqual([]);
   });
@@ -155,7 +169,7 @@ test.describe("mobile shell", () => {
   test("shows a phone-style home grid and dock instead of floating windows", async ({
     page,
   }) => {
-    await gotoDesktop(page, "Work");
+    await gotoDesktop(page);
     await expect(
       page.getByRole("button", { name: "Open About" }),
     ).toBeVisible();
@@ -164,7 +178,7 @@ test.describe("mobile shell", () => {
   test("tapping an app opens it full-screen with a working back button", async ({
     page,
   }) => {
-    await gotoDesktop(page, "Work");
+    await gotoDesktop(page);
     await page.getByRole("button", { name: "Open About" }).click();
 
     await expect(

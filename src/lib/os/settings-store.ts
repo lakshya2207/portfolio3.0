@@ -12,12 +12,16 @@ export type ReducedMotionSetting = "system" | "on" | "off";
 
 interface SettingsStore {
   profile: Profile | null;
+  /** What the visitor typed on the lock screen, if anything. Local-only
+   * personalisation (e.g. the Welcome app's greeting); never sent anywhere. */
+  visitorName: string | null;
   theme: ThemeName;
   colorScheme: ColorScheme;
   sound: boolean;
   reducedMotion: ReducedMotionSetting;
 
   setProfile: (profile: Profile) => void;
+  setVisitorName: (name: string | null) => void;
   setTheme: (theme: ThemeName) => void;
   setColorScheme: (scheme: ColorScheme) => void;
   setSound: (sound: boolean) => void;
@@ -53,12 +57,14 @@ export const useSettingsStore = create<SettingsStore>()(
   persist(
     (set) => ({
       profile: null,
+      visitorName: null,
       theme: "panes",
       colorScheme: "system",
       sound: false,
       reducedMotion: "system",
 
       setProfile: (profile) => set({ profile }),
+      setVisitorName: (visitorName) => set({ visitorName }),
       setTheme: (theme) => set({ theme }),
       setColorScheme: (colorScheme) => set({ colorScheme }),
       setSound: (sound) => set({ sound }),

@@ -1,13 +1,12 @@
 import { useSettingsStore } from "@/lib/os/settings-store";
 
 export default function WelcomeApp() {
-  const profile = useSettingsStore((s) => s.profile);
+  const visitorName = useSettingsStore((s) => s.visitorName);
 
   return (
     <div className="flex h-full flex-col gap-4 p-6">
       <h2 className="text-lg font-semibold text-[var(--os-fg)]">
-        Welcome
-        {profile ? `, ${profile === "work" ? "recruiter" : "friend"}` : ""}.
+        Welcome{visitorName ? `, ${visitorName}` : ""}.
       </h2>
       <p className="text-sm text-[var(--os-fg-muted)]">
         This is LakshyaOS — a portfolio that works like a desktop. Three things

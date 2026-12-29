@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import type { Profile } from "@/lib/os/registry";
 import { useWindowStore } from "@/lib/os/window-store";
 import { useSettingsStore } from "@/lib/os/settings-store";
 import {
@@ -20,6 +19,7 @@ type Phase = "boot" | "lock" | "desktop";
 export function OsRoot({ deepLinkAppId }: { deepLinkAppId?: string }) {
   const profile = useSettingsStore((s) => s.profile);
   const setProfile = useSettingsStore((s) => s.setProfile);
+  const setVisitorName = useSettingsStore((s) => s.setVisitorName);
   const open = useWindowStore((s) => s.open);
   const topWindowId = useWindowStore((s) => s.topWindowId());
   const isMobile = useMediaQuery(MOBILE_BREAKPOINT_QUERY);
@@ -58,8 +58,11 @@ export function OsRoot({ deepLinkAppId }: { deepLinkAppId?: string }) {
     setPhase(profile ? "desktop" : "lock");
   }
 
-  function unlock(chosen: Profile) {
-    setProfile(chosen);
+  function unlock(visitorName?: string) {
+    // The lock screen is a single sign-in, not a profile picker; Creator
+    // mode is still reachable afterwards from the Start menu.
+    setProfile("work");
+    if (visitorName) setVisitorName(visitorName);
     setPhase("desktop");
   }
 
