@@ -1,0 +1,72 @@
+import { create } from "zustand";
+import {
+  createJSONStorage,
+  persist,
+  type StateStorage,
+} from "zustand/middleware";
+import type { Profile } from "@/lib/os/registry";
+
+export type ThemeName = "panes" | "orchard";
+export type ColorScheme = "light" | "dark" | "system";
+export type ReducedMotionSetting = "system" | "on" | "off";
+
+interface SettingsStore {
+  profile: Profile | null;
+  theme: ThemeName;
+  colorScheme: ColorScheme;
+  sound: boolean;
+  reducedMotion: ReducedMotionSetting;
+
+  setProfile: (profile: Profile) => void;
+  setTheme: (theme: ThemeName) => void;
+  setColorScheme: (scheme: ColorScheme) => void;
+  setSound: (sound: boolean) => void;
+  setReducedMotion: (value: ReducedMotionSetting) => void;
+}
+
+/** localStorage is wrapped in try/catch: private browsing or a full quota can throw. */
+const safeLocalStorage: StateStorage = {
+  getItem: (name) => {
+    try {
+      return localStorage.getItem(name);
+    } catch {
+      return null;
+    }
+  },
+  setItem: (name, value) => {
+    try {
+      localStorage.setItem(name, value);
+    } catch {
+      // Ignore: settings just won't persist this session.
+    }
+  },
+  removeItem: (name) => {
+    try {
+      localStorage.removeItem(name);
+    } catch {
+      // Ignore.
+    }
+  },
+};
+
+export const useSettingsStore = create<SettingsStore>()(
+  persist(
+    (set) => ({
+      profile: null,
+      theme: "panes",
+      colorScheme: "system",
+      sound: false,
+      reducedMotion: "system",
+
+      setProfile: (profile) => set({ profile }),
+      setTheme: (theme) => set({ theme }),
+      setColorScheme: (colorScheme) => set({ colorScheme }),
+      setSound: (sound) => set({ sound }),
+      setReducedMotion: (reducedMotion) => set({ reducedMotion }),
+    }),
+    {
+      name: "lakshyaos-settings",
+      storage: createJSONStorage(() => safeLocalStorage),
+    },
+  ),
+);

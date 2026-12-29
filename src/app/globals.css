@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Class-based dark mode: Settings can override the system preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -23,4 +26,46 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/*
+ * LakshyaOS "Panes" theme. All OS chrome reads these variables rather than
+ * hardcoded colours, so a future theme only has to redefine this block.
+ * Work vs. Creator differ only in accent/wallpaper (SRS 5.2); both are set
+ * from a `data-profile` attribute on <html>, kept in sync by ThemeSync.
+ */
+[data-theme="panes"] {
+  --os-surface: #ffffff;
+  --os-surface-2: #f1f1f4;
+  --os-border: #e2e2e7;
+  --os-fg: #18181b;
+  --os-fg-muted: #6b6b76;
+  --os-selection: #e5e7ff;
+  --os-accent: #3b4de0;
+  --os-accent-fg: #ffffff;
+  --os-wallpaper: linear-gradient(180deg, #eef0ff 0%, #f7f8fc 100%);
+}
+
+[data-theme="panes"][data-profile="creator"] {
+  --os-selection: #ffe8d6;
+  --os-accent: #d9622b;
+  --os-wallpaper: linear-gradient(180deg, #fdf1e4 0%, #fff8f0 100%);
+}
+
+[data-theme="panes"].dark {
+  --os-surface: #1c1c21;
+  --os-surface-2: #27272e;
+  --os-border: #35353d;
+  --os-fg: #f1f1f4;
+  --os-fg-muted: #a1a1ab;
+  --os-selection: #2a2f66;
+  --os-accent: #7b8aff;
+  --os-accent-fg: #101018;
+  --os-wallpaper: linear-gradient(180deg, #111115 0%, #19191f 100%);
+}
+
+[data-theme="panes"].dark[data-profile="creator"] {
+  --os-selection: #4a2c17;
+  --os-accent: #f08a4b;
+  --os-wallpaper: linear-gradient(180deg, #16110d 0%, #1c1512 100%);
 }

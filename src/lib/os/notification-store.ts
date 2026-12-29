@@ -1,0 +1,28 @@
+import { create } from "zustand";
+
+export interface OsNotification {
+  id: string;
+  title: string;
+  body?: string;
+}
+
+interface NotificationStore {
+  notifications: OsNotification[];
+  push: (notification: Omit<OsNotification, "id">) => void;
+  dismiss: (id: string) => void;
+}
+
+export const useNotificationStore = create<NotificationStore>((set) => ({
+  notifications: [],
+  push: (notification) =>
+    set((state) => ({
+      notifications: [
+        ...state.notifications,
+        { ...notification, id: crypto.randomUUID() },
+      ],
+    })),
+  dismiss: (id) =>
+    set((state) => ({
+      notifications: state.notifications.filter((n) => n.id !== id),
+    })),
+}));
