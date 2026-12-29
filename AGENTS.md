@@ -1,3 +1,21 @@
+# LakshyaOS: Rules for coding agents
+
+Full spec: `portfolio-os-srs.md`. Read it fully before starting work.
+
+1. Work one phase at a time (see spec section 16). Stop at the end of each phase and report what passed and what did not.
+2. The old repos are **reference only**. Do not copy their architecture, auth or hotlinked assets.
+   - https://github.com/lakshya2207/Portfoliofrontend
+   - https://github.com/lakshya2207/portfoliobackend
+3. TypeScript strict mode. No `any` without a comment explaining why.
+4. Never invent facts about the owner (jobs, dates, metrics, testimonials). Use clearly marked `TODO_OWNER` placeholders.
+5. Never commit secrets. Keep `.env.example` current with names only.
+6. **The public portfolio must work when the database, email and every third-party embed are down.**
+7. Do not use Microsoft or Apple logos, wallpapers, icons or system sounds. Create an original OS identity inspired by them.
+8. Check official docs for the installed version before using an API. Do not rely on memory for Next.js, Tailwind, Better Auth or OpenNext.
+9. Every phase ends with `typecheck`, `lint`, `test` and `build` passing.
+
+---
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
