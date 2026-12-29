@@ -16,6 +16,9 @@ const eslintConfig = defineConfig([
     ".open-next/**",
     ".wrangler/**",
     "cloudflare-env.d.ts",
+    // Playwright's own generated report/trace viewer and test artifacts.
+    "playwright-report/**",
+    "test-results/**",
   ]),
 ]);
 
