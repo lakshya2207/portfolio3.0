@@ -30,10 +30,6 @@ export function LockScreen({
         <div className="absolute -right-16 -bottom-40 h-[28rem] w-[28rem] rounded-full bg-[var(--os-accent)]/10 blur-3xl" />
       </div>
 
-      <p className="absolute top-6 left-1/2 -translate-x-1/2 text-xs font-medium tracking-[0.2em] text-[var(--os-fg-muted)] uppercase">
-        LakshyaOS
-      </p>
-
       <div className="relative flex flex-col items-center gap-4">
         {/* eslint-disable-next-line @next/next/no-img-element -- a small,
             pre-sized local asset; next/image's optimizer needs sharp, which
@@ -50,7 +46,7 @@ export function LockScreen({
             {OWNER_NAME}
           </h1>
           <span className="text-sm text-[var(--os-fg-muted)]">
-            LakshyaOS — a portfolio that works like a desktop
+            A portfolio that works like a desktop
           </span>
         </div>
       </div>

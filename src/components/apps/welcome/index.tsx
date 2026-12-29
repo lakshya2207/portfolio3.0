@@ -9,8 +9,7 @@ export default function WelcomeApp() {
         Welcome{visitorName ? `, ${visitorName}` : ""}.
       </h2>
       <p className="text-sm text-[var(--os-fg-muted)]">
-        This is LakshyaOS — a portfolio that works like a desktop. Three things
-        to try:
+        This is a portfolio that works like a desktop. Three things to try:
       </p>
       <ul className="flex flex-col gap-2 text-sm text-[var(--os-fg-muted)]">
         <li>• Double-click an icon, or tap it once, to open an app.</li>

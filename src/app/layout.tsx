@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LakshyaOS",
+  title: "Lakshya Sharma",
   description: "A desktop-style personal portfolio.",
 };
 
