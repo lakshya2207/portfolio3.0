@@ -13,19 +13,27 @@ export interface Profile {
   };
 }
 
-// TODO_OWNER: replace every field below with real information. Nothing here
-// is a fact about the owner — see AGENTS.md rule 4.
+// Supplied by the owner. Deliberately no phone number here — SRS section
+// 7.12: "Do not publish a phone number unless the owner asks." It already
+// appears on the resume PDF itself (the owner's own document, as supplied),
+// which is a separate decision from adding it to this site's own content.
 export const profile: Profile = {
-  // Confirmed earlier by the owner (used on the lock screen already).
   name: "Lakshya Sharma",
-  headline: "TODO_OWNER",
-  targetRoles: ["TODO_OWNER"],
-  shortBio: "TODO_OWNER",
+  headline:
+    "Full-Stack + AI Application Engineer | Next.js \u00b7 Node.js \u00b7 Python \u00b7 Gemini",
+  targetRoles: [
+    "AI Application Engineer",
+    "LLM Application Developer",
+    "Full-Stack Engineer (AI)",
+    "Founding/Product Engineer",
+  ],
+  shortBio:
+    "I'm a full-stack engineer with 2+ years of experience building products end to end. As a founding engineer at ShopThumb, I built LLM-powered product matching and embedding-based retrieval and run the stack on AWS. I'm also a creator who makes music and art, which is why I care how a product feels, not only whether it works. I learn fast and I'm looking for a team working on real AI and product problems.",
   photo: "/images/owner-avatar.webp",
-  email: "TODO_OWNER@example.com",
+  email: "lakshyasharma1928@gmail.com",
   socials: {
-    github: "https://github.com/TODO_OWNER",
-    linkedin: "https://linkedin.com/in/TODO_OWNER",
-    instagram: "https://instagram.com/TODO_OWNER",
+    github: "https://github.com/lakshya2207",
+    linkedin: "https://www.linkedin.com/in/lakshya2207/",
+    instagram: "https://www.instagram.com/lakshya.feel",
   },
 };

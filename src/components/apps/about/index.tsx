@@ -78,6 +78,7 @@ export default function AboutApp() {
               </p>
               <p className="text-xs text-[var(--os-fg-muted)]">
                 {entry.start} &ndash; {entry.end ?? "Present"}
+                {entry.location ? ` \u00b7 ${entry.location}` : ""}
               </p>
               <p className="mt-1 text-xs text-[var(--os-fg-muted)]">
                 {entry.summary}
@@ -97,6 +98,7 @@ export default function AboutApp() {
               <p className="text-xs text-[var(--os-fg-muted)]">
                 {entry.credential} &middot; {entry.start}
                 {entry.end ? ` \u2013 ${entry.end}` : ""}
+                {entry.location ? ` \u00b7 ${entry.location}` : ""}
               </p>
             </div>
           ))}

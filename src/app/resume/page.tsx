@@ -57,6 +57,7 @@ export default function ResumePage() {
               </p>
               <p className="text-xs text-[var(--os-fg-muted)]">
                 {entry.start} &ndash; {entry.end ?? "Present"}
+                {entry.location ? ` \u00b7 ${entry.location}` : ""}
               </p>
               <p className="mt-1 text-sm">{entry.summary}</p>
             </div>
@@ -74,6 +75,7 @@ export default function ResumePage() {
               <span className="font-medium">{entry.school}</span> &middot;{" "}
               {entry.credential} &middot; {entry.start}
               {entry.end ? `\u2013${entry.end}` : ""}
+              {entry.location ? ` \u00b7 ${entry.location}` : ""}
             </p>
           ))}
         </div>

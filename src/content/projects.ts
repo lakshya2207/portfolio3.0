@@ -23,20 +23,119 @@ export interface Project {
   screenshots: string[];
 }
 
-// TODO_OWNER: replace with real projects (3-6 recommended, SRS section 17).
-// `demoUrl`/`sourceUrl` are optional on purpose: leave either out and its
-// button disappears instead of linking nowhere.
 export const projects: Project[] = [
   {
-    slug: "todo-owner-project",
-    name: "TODO_OWNER",
+    slug: "shopthumb",
+    name: "ShopThumb",
     category: "main",
-    oneLiner: "TODO_OWNER",
-    cover: "/projects/todo-owner-project/cover.png",
-    tech: ["TODO_OWNER"],
+    oneLiner:
+      "Search a product once and see the same item across stores with current prices, plus an outfit builder.",
+    cover: "/projects/shopthumb/cover.png",
+    tech: [
+      "Next.js",
+      "Node.js",
+      "MySQL",
+      "Python",
+      "Gemini API",
+      "AWS EC2",
+      "Cloudflare",
+      "Chrome Extension",
+    ],
+    demoUrl: "https://shopthumb.com",
+    problem:
+      "Price-comparison tools make you leave the store and paste links first.",
+    whatIBuilt:
+      "LLM-based product matching and clustering with Gemini, embedding-based FAQ retrieval, and the outfit builder and Chrome extension.",
+    stack: [
+      "Next.js",
+      "Node.js",
+      "Python microservices",
+      "MySQL",
+      "Gemini API",
+      "AWS EC2",
+      "Apache",
+      "Cloudflare",
+    ],
+    // TODO_OWNER: condensed from your own description for readability —
+    // confirm this still reads right, you flagged the original as a guess.
+    hardThing:
+      "Grouping the same product listed under different names, photos, and stores into one item was the core challenge. I iterated through color identification and image segmentation, sentence-transformer and Hugging Face embedding models, and custom rule-based matching on price, name, and brand, before generative models (Gemini, GPT, Claude) got the matching to about 90% accuracy \u2014 for example, correctly deciding when two differently-named listings are really the same product.",
+    screenshots: [],
+  },
+  {
+    slug: "connectify",
+    name: "Connectify",
+    category: "main",
+    oneLiner:
+      "A music-based social platform that connects people through shared listening habits.",
+    cover: "/projects/connectify/cover.png",
+    tech: ["MERN", "Spotify API", "AWS S3", "Socket.IO", "JWT", "Nodemailer"],
+    // TODO_OWNER: no demo/source link was given for this one — add one if it's live or public.
     problem: "TODO_OWNER",
-    whatIBuilt: "TODO_OWNER",
-    stack: ["TODO_OWNER"],
+    whatIBuilt:
+      "Spotify-driven music discovery, Google/Spotify OAuth and JWT auth, OTP-based password recovery, real-time chat, and secure media uploads.",
+    stack: ["MERN", "Spotify API", "AWS S3", "Socket.IO", "JWT", "Nodemailer"],
+    // Reassigned from a block of text that was mislabeled under Portfolio 2.0
+    // in the owner's notes (it opens "When making Connectify..."). Condensed
+    // for readability; confirm it reads right.
+    hardThing:
+      "This was my first Express.js backend, so early syntax errors were a real learning curve. Vercel doesn't support WebSockets, so I moved the real-time chat to Render instead. I also set up and learned AWS S3 storage and billing from scratch, and the Spotify integration kept returning blank data because its access tokens expire \u2014 reading the docs closely to understand refresh tokens, then debugging with logging, fixed it.",
+    screenshots: [],
+  },
+  {
+    slug: "ai-bhajan-player",
+    name: "AI Bhajan Player",
+    category: "experiments",
+    oneLiner:
+      "A music app that uses AI to classify bhajans by raga and time of day and plays what suits the moment.",
+    cover: "/projects/ai-bhajan-player/cover.png",
+    tech: ["Next.js", "LLM-based classification"],
+    demoUrl: "https://music-maala.vercel.app/",
+    problem:
+      "Classifying and playlisting devotional bhajans by raga and time of day (the traditional eight pahars) so the right mood plays at the right moment.",
+    whatIBuilt:
+      "A Next.js music player with an embeddable playlist, grouped by raga and time-of-day category.",
+    stack: ["Next.js", "LLM-based classification"],
+    hardThing:
+      "Sorting bhajans into the traditional eight time-of-day categories (pahars) turned out not to be reliably solvable: every attempt at AI-based classification gave inconsistent placements, and I concluded the devotional theme of most bhajans is genuinely timeless rather than tied to a specific hour, so the premise itself didn't hold up as cleanly as I expected.",
+    screenshots: [],
+  },
+  {
+    slug: "portfolio-2",
+    name: "Portfolio 2.0",
+    category: "practice",
+    oneLiner: "A portfolio shaped like a Windows desktop.",
+    cover: "/projects/portfolio-2/cover.png",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
+    demoUrl: "https://lakshyasharmaportfolio.vercel.app/",
+    // TODO_OWNER: AGENTS.md names "Portfoliofrontend"/"portfoliobackend" as
+    // the old repos this project references \u2014 presumably this project's
+    // source. Confirm before I add sourceUrl, since I'm inferring, not told.
+    problem: "TODO_OWNER",
+    whatIBuilt: "A personal portfolio site styled as a Windows-like desktop.",
+    stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
+    hardThing: "TODO_OWNER",
+    screenshots: [],
+  },
+  {
+    slug: "uniqgrow",
+    name: "UniqGrow",
+    category: "practice",
+    oneLiner:
+      "A B2B sales product built from scratch at ERPDaddy and sold to 8\u201310 customers.",
+    cover: "/projects/uniqgrow/cover.png",
+    tech: [
+      "MERN",
+      "Strapi",
+      "REST APIs",
+      "Facebook API",
+      "Instagram API",
+      "Google Sheets API",
+    ],
+    problem: "TODO_OWNER",
+    whatIBuilt:
+      "Secure REST APIs and MERN apps with React, MongoDB, and Strapi, integrating Facebook, Instagram, and Google Sheets.",
+    stack: ["MERN", "Strapi", "REST APIs"],
     hardThing: "TODO_OWNER",
     screenshots: [],
   },

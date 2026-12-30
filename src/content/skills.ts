@@ -3,7 +3,59 @@ export interface SkillGroup {
   items: string[];
 }
 
-// TODO_OWNER: replace with real skill groups and items.
 export const skills: SkillGroup[] = [
-  { category: "TODO_OWNER", items: ["TODO_OWNER"] },
+  {
+    category: "AI / LLM",
+    items: [
+      "Gemini API",
+      "Structured outputs",
+      "Prompt engineering",
+      "Embeddings & cosine-similarity search",
+      "LLM clustering",
+    ],
+  },
+  {
+    category: "Languages",
+    items: ["JavaScript", "TypeScript", "Python", "C++"],
+  },
+  {
+    category: "Frontend",
+    items: [
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Material-UI",
+      "HTML",
+      "CSS",
+      "Chrome Extensions",
+    ],
+  },
+  {
+    category: "Backend",
+    items: [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "Socket.IO",
+      "Python microservices",
+    ],
+  },
+  {
+    category: "Databases",
+    items: ["MongoDB", "MySQL"],
+  },
+  {
+    category: "DevOps & Tools",
+    items: [
+      "AWS EC2",
+      "Cloudflare",
+      "Apache",
+      "Playwright",
+      "Git",
+      "Vercel",
+      "Figma",
+      "Jira",
+      "Postman",
+    ],
+  },
 ];
