@@ -16,4 +16,9 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;
 
-import("@opennextjs/cloudflare").then((m) => m.initOpenNextCloudflareForDev());
+// Only `next dev` should wire up the local Cloudflare context. Without this
+// guard, `next build`/`next start` also ran it, putting production builds
+// into dev mode (HMR, dev overlay) silently.
+if (process.env.NODE_ENV === "development") {
+  import("@opennextjs/cloudflare").then((m) => m.initOpenNextCloudflareForDev());
+}
