@@ -88,7 +88,7 @@ Versions below were checked on the npm registry on 29 December 2026. Use the new
 | Drawing | perfect-freehand | 1.2.x | Smooth strokes rendered as SVG |
 | Database | Neon Postgres + `@neondatabase/serverless` | 1.2.x | Wakes automatically after idling |
 | ORM | Drizzle ORM + drizzle-kit | 0.45.x / 0.31.x | |
-| Admin auth | Better Auth, GitHub OAuth | 1.7.x | No passwords to store |
+| Admin auth | Better Auth, Google OAuth | 1.7.x | No passwords to store |
 | Spam check | Cloudflare Turnstile | | |
 | Email | Resend | 6.x | Owner notifications |
 | Hosting | Cloudflare Workers via `@opennextjs/cloudflare` | 1.21.x | Free tier allows this use |
@@ -348,16 +348,18 @@ collab_requests: { _id, type, name, email, idea, timeline?, budget?, reference?,
 | `moderatePostcard(id, action)` | admin |
 | `listRequests()`, `updateRequest()` | admin |
 
-Admin = one allow-listed numeric GitHub account ID. Every admin action re-checks the session on the server.
+Admin = one allow-listed email address. Every admin action re-checks the session on the server.
+
+> **Amended by the owner:** admin sign-in uses Google OAuth, not GitHub OAuth, and the allow-list checks the signed-in Google account's email rather than its numeric ID (owner's call). Google OAuth marks `email_verified` on accounts signed in this way, so this is as trustworthy as the ID check. Verify Better Auth's Google provider against its official docs (AGENTS.md rule 8) when wiring this up, since it isn't installed yet.
 
 ### Environment variables
 ```
 MONGODB_URI=
 BETTER_AUTH_SECRET=
 BETTER_AUTH_URL=
-GITHUB_CLIENT_ID=
-GITHUB_CLIENT_SECRET=
-ADMIN_GITHUB_ID=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+ADMIN_EMAIL=
 NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 TURNSTILE_SECRET_KEY=
 RESEND_API_KEY=
@@ -467,7 +469,7 @@ Use a test-only Turnstile key and a separate Neon branch.
 - [ ] Contact email and social handles
 - [ ] Commission terms: what you draw, rough price range, turnaround
 - [ ] Domain name
-- [ ] Accounts: Cloudflare, Neon, Resend, GitHub OAuth app
+- [ ] Accounts: Cloudflare, MongoDB Atlas, Resend, Google OAuth app
 
 ## 18. Later ideas
 Live visitor cursors, achievements, AI "ask about me" assistant, blog, more themes, postcard drawing replay.
