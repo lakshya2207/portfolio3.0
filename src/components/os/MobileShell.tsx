@@ -3,7 +3,6 @@
 import { Suspense } from "react";
 import { getApp, getDesktopApps, LAZY_APP_COMPONENTS } from "@/lib/os/registry";
 import { useWindowStore } from "@/lib/os/window-store";
-import { useSettingsStore } from "@/lib/os/settings-store";
 import { AppErrorBoundary } from "@/components/os/ErrorBoundary";
 
 function AppSkeleton() {
@@ -13,13 +12,12 @@ function AppSkeleton() {
 }
 
 export function MobileShell() {
-  const profile = useSettingsStore((s) => s.profile) ?? "work";
   const windows = useWindowStore((s) => s.windows);
   const open = useWindowStore((s) => s.open);
   const minimise = useWindowStore((s) => s.minimise);
   const topWindowId = useWindowStore((s) => s.topWindowId());
 
-  const apps = getDesktopApps(profile);
+  const apps = getDesktopApps();
   const dockApps = apps.slice(0, 4);
 
   const current = topWindowId ? windows[topWindowId] : null;

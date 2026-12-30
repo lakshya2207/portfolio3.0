@@ -19,9 +19,15 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="flex h-dvh w-dvw items-center justify-center bg-[image:var(--os-wallpaper)]">
-      <span className="animate-pulse text-sm tracking-[0.3em] text-[var(--os-fg-muted)] motion-reduce:animate-none">
-        LAKSHYAOS
-      </span>
+      <div className="flex gap-1.5" aria-hidden="true">
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className="h-2 w-2 animate-pulse rounded-full bg-[var(--os-fg-muted)] motion-reduce:animate-none"
+            style={{ animationDelay: `${i * 200}ms` }}
+          />
+        ))}
+      </div>
     </div>
   );
 }

@@ -17,8 +17,8 @@ import { Notifications } from "@/components/os/Notifications";
 type Phase = "boot" | "lock" | "desktop";
 
 export function OsRoot({ deepLinkAppId }: { deepLinkAppId?: string }) {
-  const profile = useSettingsStore((s) => s.profile);
-  const setProfile = useSettingsStore((s) => s.setProfile);
+  const hasSignedIn = useSettingsStore((s) => s.hasSignedIn);
+  const setSignedIn = useSettingsStore((s) => s.setSignedIn);
   const setVisitorName = useSettingsStore((s) => s.setVisitorName);
   const open = useWindowStore((s) => s.open);
   const topWindowId = useWindowStore((s) => s.topWindowId());
@@ -29,7 +29,7 @@ export function OsRoot({ deepLinkAppId }: { deepLinkAppId?: string }) {
   // A deep link skips boot and the lock screen entirely (SRS 5.1). Both
   // branches here must agree with the server-rendered markup (deepLinkAppId
   // comes from the URL, so it's identical server- and client-side); the
-  // sessionStorage/profile check only happens client-side in an effect
+  // sessionStorage/hasSignedIn check only happens client-side in an effect
   // below, to avoid a hydration mismatch.
   const [phase, setPhase] = useState<Phase>(() =>
     deepLinkAppId ? "desktop" : "boot",
@@ -38,7 +38,7 @@ export function OsRoot({ deepLinkAppId }: { deepLinkAppId?: string }) {
   useEffect(() => {
     if (deepLinkAppId) {
       sessionStorage.setItem("lakshyaos:booted", "1");
-      if (!profile) setProfile("work");
+      if (!hasSignedIn) setSignedIn(true);
       open(deepLinkAppId);
       return;
     }
@@ -47,7 +47,7 @@ export function OsRoot({ deepLinkAppId }: { deepLinkAppId?: string }) {
       // client-side, to skip boot/lock on a repeat visit this session
       // without a server/client hydration mismatch.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setPhase(profile ? "desktop" : "lock");
+      setPhase(hasSignedIn ? "desktop" : "lock");
     }
     // Only run once, on mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -55,13 +55,11 @@ export function OsRoot({ deepLinkAppId }: { deepLinkAppId?: string }) {
 
   function finishBoot() {
     sessionStorage.setItem("lakshyaos:booted", "1");
-    setPhase(profile ? "desktop" : "lock");
+    setPhase(hasSignedIn ? "desktop" : "lock");
   }
 
   function unlock(visitorName?: string) {
-    // The lock screen is a single sign-in, not a profile picker; Creator
-    // mode is still reachable afterwards from the Start menu.
-    setProfile("work");
+    setSignedIn(true);
     if (visitorName) setVisitorName(visitorName);
     setPhase("desktop");
   }

@@ -31,8 +31,6 @@ body {
 /*
  * LakshyaOS "Panes" theme. All OS chrome reads these variables rather than
  * hardcoded colours, so a future theme only has to redefine this block.
- * Work vs. Creator differ only in accent/wallpaper (SRS 5.2); both are set
- * from a `data-profile` attribute on <html>, kept in sync by ThemeSync.
  */
 [data-theme="panes"] {
   --os-surface: #ffffff;
@@ -46,12 +44,6 @@ body {
   --os-wallpaper: linear-gradient(180deg, #eef0ff 0%, #f7f8fc 100%);
 }
 
-[data-theme="panes"][data-profile="creator"] {
-  --os-selection: #ffe8d6;
-  --os-accent: #d9622b;
-  --os-wallpaper: linear-gradient(180deg, #fdf1e4 0%, #fff8f0 100%);
-}
-
 [data-theme="panes"].dark {
   --os-surface: #1c1c21;
   --os-surface-2: #27272e;
@@ -62,10 +54,4 @@ body {
   --os-accent: #7b8aff;
   --os-accent-fg: #101018;
   --os-wallpaper: linear-gradient(180deg, #111115 0%, #19191f 100%);
-}
-
-[data-theme="panes"].dark[data-profile="creator"] {
-  --os-selection: #4a2c17;
-  --os-accent: #f08a4b;
-  --os-wallpaper: linear-gradient(180deg, #16110d 0%, #1c1512 100%);
 }

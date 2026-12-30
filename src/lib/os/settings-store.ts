@@ -4,14 +4,13 @@ import {
   persist,
   type StateStorage,
 } from "zustand/middleware";
-import type { Profile } from "@/lib/os/registry";
-
 export type ThemeName = "panes" | "orchard";
 export type ColorScheme = "light" | "dark" | "system";
 export type ReducedMotionSetting = "system" | "on" | "off";
 
 interface SettingsStore {
-  profile: Profile | null;
+  /** Whether this browser has been through the lock screen before. */
+  hasSignedIn: boolean;
   /** What the visitor typed on the lock screen, if anything. Local-only
    * personalisation (e.g. the Welcome app's greeting); never sent anywhere. */
   visitorName: string | null;
@@ -20,7 +19,7 @@ interface SettingsStore {
   sound: boolean;
   reducedMotion: ReducedMotionSetting;
 
-  setProfile: (profile: Profile) => void;
+  setSignedIn: (value: boolean) => void;
   setVisitorName: (name: string | null) => void;
   setTheme: (theme: ThemeName) => void;
   setColorScheme: (scheme: ColorScheme) => void;
@@ -56,14 +55,14 @@ const safeLocalStorage: StateStorage = {
 export const useSettingsStore = create<SettingsStore>()(
   persist(
     (set) => ({
-      profile: null,
+      hasSignedIn: false,
       visitorName: null,
       theme: "panes",
       colorScheme: "system",
       sound: false,
       reducedMotion: "system",
 
-      setProfile: (profile) => set({ profile }),
+      setSignedIn: (hasSignedIn) => set({ hasSignedIn }),
       setVisitorName: (visitorName) => set({ visitorName }),
       setTheme: (theme) => set({ theme }),
       setColorScheme: (colorScheme) => set({ colorScheme }),

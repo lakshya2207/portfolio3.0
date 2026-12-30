@@ -4,19 +4,16 @@ import { useEffect } from "react";
 import { useSettingsStore } from "@/lib/os/settings-store";
 
 /**
- * Applies the settings store's theme/profile/motion choices to <html> as
+ * Applies the settings store's theme/motion choices to <html> as
  * attributes/classes, so plain CSS (not React re-renders) drives colours.
  */
 export function ThemeSync() {
   const theme = useSettingsStore((s) => s.theme);
-  const profile = useSettingsStore((s) => s.profile);
   const colorScheme = useSettingsStore((s) => s.colorScheme);
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.dataset.theme = theme;
-    root.dataset.profile = profile ?? "work";
-  }, [theme, profile]);
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   useEffect(() => {
     const root = document.documentElement;

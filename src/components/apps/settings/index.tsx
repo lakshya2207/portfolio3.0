@@ -19,11 +19,9 @@ function Section({
 
 export default function SettingsApp() {
   const {
-    profile,
     colorScheme,
     sound,
     reducedMotion,
-    setProfile,
     setColorScheme,
     setSound,
     setReducedMotion,
@@ -31,26 +29,6 @@ export default function SettingsApp() {
 
   return (
     <div className="flex h-full flex-col gap-5 overflow-y-auto p-6 text-sm">
-      <Section title="User">
-        <div className="flex gap-2">
-          {(["work", "creator"] as const).map((p) => (
-            <button
-              key={p}
-              type="button"
-              onClick={() => setProfile(p)}
-              aria-pressed={profile === p}
-              className={`rounded-full px-3 py-1 text-xs font-medium capitalize transition-colors ${
-                profile === p
-                  ? "bg-[var(--os-accent)] text-[var(--os-accent-fg)]"
-                  : "bg-[var(--os-surface-2)] text-[var(--os-fg-muted)]"
-              }`}
-            >
-              {p}
-            </button>
-          ))}
-        </div>
-      </Section>
-
       <Section title="Theme">
         <p className="text-xs text-[var(--os-fg-muted)]">
           Panes (bottom taskbar) is the only theme in this phase. Orchard

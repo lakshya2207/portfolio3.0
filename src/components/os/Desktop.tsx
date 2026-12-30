@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { getDesktopApps } from "@/lib/os/registry";
 import { useWindowStore } from "@/lib/os/window-store";
-import { useSettingsStore } from "@/lib/os/settings-store";
 import { useNotificationStore } from "@/lib/os/notification-store";
 import { DesktopIcon } from "@/components/os/DesktopIcon";
 import { Window } from "@/components/os/Window";
@@ -12,14 +11,13 @@ import { Taskbar } from "@/components/os/Taskbar";
 const POSTCARD_NUDGE_DELAY_MS = 30_000;
 
 export function Desktop() {
-  const profile = useSettingsStore((s) => s.profile) ?? "work";
   const windows = useWindowStore((s) => s.windows);
   const open = useWindowStore((s) => s.open);
   const cycleFocus = useWindowStore((s) => s.cycleFocus);
   const topWindowId = useWindowStore((s) => s.topWindowId());
   const pushNotification = useNotificationStore((s) => s.push);
 
-  const apps = getDesktopApps(profile);
+  const apps = getDesktopApps();
 
   useEffect(() => {
     if (!sessionStorage.getItem("lakshyaos:welcomed")) {

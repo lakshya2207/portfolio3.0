@@ -14,7 +14,7 @@ export default function WelcomeApp() {
       <ul className="flex flex-col gap-2 text-sm text-[var(--os-fg-muted)]">
         <li>• Double-click an icon, or tap it once, to open an app.</li>
         <li>• Drag windows by their title bar, resize from the edges.</li>
-        <li>• Switch between Work and Creator from the Start menu.</li>
+        <li>• Open Settings to adjust the theme, sound, or motion.</li>
       </ul>
     </div>
   );
