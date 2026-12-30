@@ -25,6 +25,8 @@ interface SettingsStore {
   setColorScheme: (scheme: ColorScheme) => void;
   setSound: (sound: boolean) => void;
   setReducedMotion: (value: ReducedMotionSetting) => void;
+  /** Drops the visitor back to the lock screen and clears their local name. */
+  signOut: () => void;
 }
 
 /** localStorage is wrapped in try/catch: private browsing or a full quota can throw. */
@@ -68,6 +70,7 @@ export const useSettingsStore = create<SettingsStore>()(
       setColorScheme: (colorScheme) => set({ colorScheme }),
       setSound: (sound) => set({ sound }),
       setReducedMotion: (reducedMotion) => set({ reducedMotion }),
+      signOut: () => set({ hasSignedIn: false, visitorName: null }),
     }),
     {
       name: "lakshyaos-settings",

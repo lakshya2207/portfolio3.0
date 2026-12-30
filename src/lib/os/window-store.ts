@@ -23,6 +23,7 @@ interface WindowStore {
 
   open: (appId: string) => void;
   close: (id: string) => void;
+  closeAll: () => void;
   focus: (id: string) => void;
   minimise: (id: string) => void;
   toggleMaximise: (id: string) => void;
@@ -35,7 +36,11 @@ interface WindowStore {
 
 const CASCADE_STEP = 32;
 const CASCADE_WRAP = 8;
-const CASCADE_START = 72;
+const CASCADE_START_Y = 72;
+// Clear of the desktop's two-icon-column vertical rail (Desktop.tsx), so a
+// freshly opened window never spawns on top of the icons a visitor would
+// want to click next.
+const CASCADE_START_X = 200;
 const VIEWPORT_MARGIN = 24;
 
 /** Height reserved for the Panes taskbar; windows never cover it. */
@@ -87,8 +92,8 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
     const h = Math.min(app.defaultSize.height, vh - VIEWPORT_MARGIN * 2);
     const cascade = get().cascadeCount % CASCADE_WRAP;
     const { x, y } = clampPosition(
-      CASCADE_START + cascade * CASCADE_STEP,
-      CASCADE_START + cascade * CASCADE_STEP,
+      CASCADE_START_X + cascade * CASCADE_STEP,
+      CASCADE_START_Y + cascade * CASCADE_STEP,
       w,
     );
 
@@ -111,6 +116,10 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
       delete rest[id];
       return { windows: rest };
     });
+  },
+
+  closeAll: () => {
+    set({ windows: {} });
   },
 
   focus: (id) => {

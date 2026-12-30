@@ -4,6 +4,8 @@ export interface OsNotification {
   id: string;
   title: string;
   body?: string;
+  /** Id of the app to open when the notification card is clicked, if any. */
+  onClickAppId?: string;
 }
 
 interface NotificationStore {

@@ -4,6 +4,22 @@ import { useEffect, useRef, useState } from "react";
 import { useWindowStore } from "@/lib/os/window-store";
 import { getApp } from "@/lib/os/registry";
 import { StartMenu } from "@/components/os/StartMenu";
+import { useClock } from "@/lib/os/use-clock";
+
+function Tray() {
+  const now = useClock();
+
+  return (
+    <div className="flex shrink-0 flex-col items-end px-3 text-right leading-none text-[var(--os-fg)]">
+      <span className="text-xs font-medium tabular-nums">
+        {now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
+      </span>
+      <span className="text-[10px] text-[var(--os-fg-muted)]">
+        {now.toLocaleDateString([], { month: "numeric", day: "numeric" })}
+      </span>
+    </div>
+  );
+}
 
 export function Taskbar() {
   const windows = useWindowStore((s) => s.windows);
@@ -37,7 +53,7 @@ export function Taskbar() {
   return (
     <div
       ref={taskbarRef}
-      className="absolute inset-x-0 bottom-0 z-[1000] flex h-12 items-center gap-2 border-t border-[var(--os-border)] bg-[var(--os-surface)] px-2"
+      className="absolute inset-x-0 bottom-0 z-[1000] flex h-12 items-center gap-1 border-t border-[var(--os-border)] bg-[var(--os-surface)]/90 px-2 shadow-[0_-2px_12px_rgba(0,0,0,0.08)] backdrop-blur-md"
     >
       {startOpen && <StartMenu onClose={() => setStartOpen(false)} />}
       <button
@@ -45,11 +61,28 @@ export function Taskbar() {
         onClick={() => setStartOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={startOpen}
-        className="rounded-md px-3 py-1.5 text-sm font-medium text-[var(--os-fg)] hover:bg-[var(--os-surface-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
+        className={`flex shrink-0 items-center gap-2 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)] ${
+          startOpen
+            ? "bg-[var(--os-accent)] text-[var(--os-accent-fg)]"
+            : "text-[var(--os-fg)] hover:bg-[var(--os-surface-2)]"
+        }`}
       >
+        <span
+          aria-hidden="true"
+          className={`flex h-5 w-5 items-center justify-center rounded text-xs font-bold ${
+            startOpen
+              ? "bg-[var(--os-accent-fg)] text-[var(--os-accent)]"
+              : "bg-[var(--os-accent)] text-[var(--os-accent-fg)]"
+          }`}
+        >
+          L
+        </span>
         Start
       </button>
-      <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
+
+      <div className="mx-1 h-6 w-px shrink-0 bg-[var(--os-border)]" />
+
+      <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
         {entries.map((win) => {
           const app = getApp(win.appId);
           if (!app) return null;
@@ -66,7 +99,7 @@ export function Taskbar() {
                     : focus(win.id)
               }
               aria-pressed={active}
-              className={`flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)] ${
+              className={`relative flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)] ${
                 active
                   ? "bg-[var(--os-surface-2)] text-[var(--os-fg)]"
                   : "text-[var(--os-fg-muted)] hover:bg-[var(--os-surface-2)]"
@@ -74,10 +107,19 @@ export function Taskbar() {
             >
               <span aria-hidden="true">{app.icon}</span>
               <span className="max-w-24 truncate">{app.title}</span>
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-2 -bottom-1.5 h-0.5 rounded-full transition-colors ${
+                  active ? "bg-[var(--os-accent)]" : "bg-transparent"
+                }`}
+              />
             </button>
           );
         })}
       </div>
+
+      <div className="mx-1 h-6 w-px shrink-0 bg-[var(--os-border)]" />
+      <Tray />
     </div>
   );
 }

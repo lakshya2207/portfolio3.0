@@ -33,6 +33,7 @@ export function Desktop() {
       pushNotification({
         title: "Leave a postcard",
         body: "Draw something and say hi in the Visitors' Gallery.",
+        onClickAppId: "gallery",
       });
       sessionStorage.setItem("lakshyaos:postcard-nudged", "1");
     }, POSTCARD_NUDGE_DELAY_MS);
@@ -53,7 +54,11 @@ export function Desktop() {
 
   return (
     <main className="relative h-dvh w-dvw overflow-hidden bg-[image:var(--os-wallpaper)]">
-      <div className="flex flex-wrap content-start gap-1 p-3 pb-14">
+      {/* Windows-style icon grid: fills top-to-bottom first, then wraps into
+          a new column, instead of left-to-right rows. */}
+      <div
+        className="grid h-[calc(100dvh-48px)] grid-flow-col grid-rows-[repeat(auto-fill,6.5rem)] content-start justify-start gap-1 p-3"
+      >
         {apps.map((app) => (
           <DesktopIcon key={app.id} app={app} onOpen={() => open(app.id)} />
         ))}

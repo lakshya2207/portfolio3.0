@@ -13,7 +13,10 @@ function AppSkeleton() {
 }
 
 const buttonClass =
-  "flex h-5 w-5 items-center justify-center rounded text-xs leading-none text-[var(--os-fg-muted)] hover:bg-[var(--os-surface)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]";
+  "flex h-6 w-6 items-center justify-center rounded text-sm leading-none text-[var(--os-fg-muted)] hover:bg-[var(--os-surface)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]";
+
+const closeButtonClass =
+  "flex h-6 w-6 items-center justify-center rounded text-sm leading-none text-[var(--os-fg-muted)] hover:bg-red-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]";
 
 export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
   const app = getApp(win.appId);
@@ -36,7 +39,6 @@ export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
       minHeight={app.minSize.height}
       disableDragging={win.mode === "max"}
       enableResizing={win.mode !== "max"}
-      style={{ zIndex: win.z }}
       onDragStop={(_, d) => move(win.id, d.x, d.y)}
       onResizeStop={(_event, _direction, ref, _delta, position) =>
         resize(
@@ -49,7 +51,17 @@ export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
       }
       onMouseDown={() => focus(win.id)}
       dragHandleClassName="os-window-titlebar"
-      className={`flex flex-col overflow-hidden rounded-lg border bg-[var(--os-surface)] shadow-lg ${
+      // react-rnd always merges its own `display: inline-block` into this
+      // element's inline style, which (combined with its `position: absolute`)
+      // the CSS spec "blockifies" to plain `display: block` — silently
+      // defeating the `flex flex-col` classes below with no visible sign of
+      // it, so the title bar never actually stayed put and tall content was
+      // clipped with no way to scroll to it. An explicit style prop is the
+      // one thing react-rnd lets win over its own default (confirmed in its
+      // source: user `style` is spread last), so it has to be set here, not
+      // just in className.
+      style={{ zIndex: win.z, display: "flex", flexDirection: "column" }}
+      className={`overflow-hidden rounded-xl border bg-[var(--os-surface)] shadow-xl ${
         isTop ? "border-[var(--os-accent)]" : "border-[var(--os-border)]"
       }`}
       role="dialog"
@@ -59,7 +71,7 @@ export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
         className="os-window-titlebar flex h-9 shrink-0 cursor-grab items-center justify-between gap-2 border-b border-[var(--os-border)] bg-[var(--os-surface-2)] px-3 active:cursor-grabbing"
         onDoubleClick={() => toggleMaximise(win.id)}
       >
-        <span className="truncate text-xs font-medium text-[var(--os-fg)]">
+        <span className="flex items-center gap-1.5 truncate text-xs font-medium text-[var(--os-fg)]">
           <span aria-hidden="true">{app.icon}</span> {app.title}
         </span>
         <div className="flex items-center gap-1">
@@ -83,13 +95,13 @@ export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
             type="button"
             aria-label="Close"
             onClick={() => close(win.id)}
-            className={buttonClass}
+            className={closeButtonClass}
           >
             &times;
           </button>
         </div>
       </div>
-      <div className="flex-1 overflow-auto">
+      <div className="min-h-0 flex-1 overflow-auto">
         <AppErrorBoundary appTitle={app.title}>
           <Suspense fallback={<AppSkeleton />}>
             <LazyApp windowId={win.id} />

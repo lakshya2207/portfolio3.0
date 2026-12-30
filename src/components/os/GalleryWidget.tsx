@@ -44,6 +44,7 @@ export function GalleryWidget({ onOpen }: { onOpen: () => void }) {
           pushNotification({
             title: "New postcard",
             body: `New postcard from ${newest.name}`,
+            onClickAppId: "gallery",
           });
           window.sessionStorage.setItem(NOTIFIED_THIS_SESSION_KEY, "1");
         }
