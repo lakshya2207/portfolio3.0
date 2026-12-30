@@ -50,6 +50,12 @@ test.describe("boot and lock screen", () => {
     page,
   }) => {
     await skipBoot(page);
+    // skipBoot's click only starts the boot -> lock transition; wait for the
+    // lock screen's heading to actually mount before scanning, otherwise axe
+    // can catch the transitional frame where neither screen has a heading yet.
+    await expect(
+      page.getByRole("heading", { level: 1 }),
+    ).toBeVisible();
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations).toEqual([]);
   });
