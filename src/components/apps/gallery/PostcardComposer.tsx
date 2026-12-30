@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type {
-  Drawing,
-  Element as PostcardElement,
-} from "@/lib/schemas/postcard";
+import type { Drawing } from "@/lib/schemas/postcard";
 import {
   DRAWING_HEIGHT,
   DRAWING_WIDTH,
@@ -13,46 +10,18 @@ import {
 import { Canvas } from "./Canvas";
 import { PostcardArt } from "./PostcardArt";
 import { Turnstile } from "./Turnstile";
-
-const DRAFT_KEY = "gallery-postcard-draft";
+import {
+  POSTCARD_DRAFT_KEY,
+  loadPostcardDraft,
+  type PostcardDraft,
+} from "./draft";
+import { downloadSvgAsPng } from "./export-png";
 
 type Step = "draw" | "write" | "preview" | "sending" | "sent" | "error";
 
-interface Draft {
-  elements: PostcardElement[];
-  name: string;
-  message: string;
-  link: string;
-}
-
-function emptyDraft(): Draft {
-  return { elements: [], name: "", message: "", link: "" };
-}
-
-function loadDraft(): Draft {
-  if (typeof window === "undefined") {
-    return emptyDraft();
-  }
-  try {
-    const raw = window.localStorage.getItem(DRAFT_KEY);
-    if (!raw) {
-      return emptyDraft();
-    }
-    const parsed = JSON.parse(raw) as Partial<Draft>;
-    return {
-      elements: Array.isArray(parsed.elements) ? parsed.elements : [],
-      name: typeof parsed.name === "string" ? parsed.name : "",
-      message: typeof parsed.message === "string" ? parsed.message : "",
-      link: typeof parsed.link === "string" ? parsed.link : "",
-    };
-  } catch {
-    return emptyDraft();
-  }
-}
-
 export function PostcardComposer({ onDone }: { onDone: () => void }) {
   const [step, setStep] = useState<Step>("draw");
-  const [draft, setDraft] = useState<Draft>(loadDraft);
+  const [draft, setDraft] = useState<PostcardDraft>(loadPostcardDraft);
   const [error, setError] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -67,10 +36,10 @@ export function PostcardComposer({ onDone }: { onDone: () => void }) {
       !draft.message &&
       !draft.link
     ) {
-      window.localStorage.removeItem(DRAFT_KEY);
+      window.localStorage.removeItem(POSTCARD_DRAFT_KEY);
       return;
     }
-    window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    window.localStorage.setItem(POSTCARD_DRAFT_KEY, JSON.stringify(draft));
   }, [draft]);
 
   const drawing: Drawing = {
@@ -114,7 +83,7 @@ export function PostcardComposer({ onDone }: { onDone: () => void }) {
         } | null;
         throw new Error(body?.error ?? "The postcard couldn't be sent.");
       }
-      window.localStorage.removeItem(DRAFT_KEY);
+      window.localStorage.removeItem(POSTCARD_DRAFT_KEY);
       setStep("sent");
     } catch (err) {
       setError(
@@ -125,29 +94,7 @@ export function PostcardComposer({ onDone }: { onDone: () => void }) {
   }
 
   function downloadPng() {
-    const svg = document.getElementById("postcard-preview-svg");
-    if (!svg) {
-      return;
-    }
-    const svgData = new XMLSerializer().serializeToString(svg);
-    const svgBlob = new Blob([svgData], {
-      type: "image/svg+xml;charset=utf-8",
-    });
-    const url = URL.createObjectURL(svgBlob);
-    const image = new Image();
-    image.onload = () => {
-      const canvas = document.createElement("canvas");
-      canvas.width = DRAWING_WIDTH;
-      canvas.height = DRAWING_HEIGHT;
-      const ctx = canvas.getContext("2d");
-      ctx?.drawImage(image, 0, 0);
-      URL.revokeObjectURL(url);
-      const link = document.createElement("a");
-      link.download = "postcard.png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    };
-    image.src = url;
+    downloadSvgAsPng("postcard-preview-svg", "postcard.png");
   }
 
   if (step === "sent") {
