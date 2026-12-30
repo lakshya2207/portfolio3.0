@@ -412,6 +412,12 @@ Use a test-only Turnstile key and a separate Neon branch.
 
 ## 16. Execution phases
 
+> **Amended by the owner:** Phase 4 (Creator side) is optional and deferred —
+> build it last, after Phase 6, if at all. The run order is 0, 1, 2, 3, 5, 6,
+> then 4. Its apps (Music, Sketchbook, Reels, Collab With Me) stay registered
+> as hidden placeholders (`hidden: true` in `src/lib/os/registry.ts`) so they
+> have no desktop icon, Start-menu entry, or mobile-shell tile until then.
+
 ### Phase 0: Foundation and deploy
 - Scaffold Next.js, TypeScript, Tailwind, pnpm; add lint, format, Vitest, Playwright, CI, `AGENTS.md`.
 - Add the OpenNext Cloudflare adapter and deploy a hello page.
@@ -435,7 +441,7 @@ Use a test-only Turnstile key and a separate Neon branch.
 
 **Done when:** E2E 3, 4 and 5 pass.
 
-### Phase 4: Creator side
+### Phase 4: Creator side (optional, deferred — see the note above)
 - Music, Sketchbook, Reels, Collab with me.
 
 **Done when:** all work with real content and fail softly.

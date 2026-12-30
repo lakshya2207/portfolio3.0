@@ -73,6 +73,9 @@ export const APP_REGISTRY: AppDefinition[] = [
     singleton: true,
   },
   {
+    // Phase 4 (Creator side) is deferred; hidden keeps the stub open-able
+    // by id/deep-link without showing an icon anywhere. Un-hide when that
+    // phase is actually built out.
     id: "music",
     title: "Music",
     icon: "🎵",
@@ -80,6 +83,7 @@ export const APP_REGISTRY: AppDefinition[] = [
     defaultSize: { width: 480, height: 480 },
     minSize: { width: 320, height: 360 },
     singleton: true,
+    hidden: true,
   },
   {
     id: "sketchbook",
@@ -89,6 +93,7 @@ export const APP_REGISTRY: AppDefinition[] = [
     defaultSize: { width: 680, height: 560 },
     minSize: { width: 400, height: 320 },
     singleton: true,
+    hidden: true,
   },
   {
     id: "reels",
@@ -98,6 +103,7 @@ export const APP_REGISTRY: AppDefinition[] = [
     defaultSize: { width: 680, height: 560 },
     minSize: { width: 400, height: 320 },
     singleton: true,
+    hidden: true,
   },
   {
     id: "paint",
@@ -116,6 +122,7 @@ export const APP_REGISTRY: AppDefinition[] = [
     defaultSize: { width: 480, height: 520 },
     minSize: { width: 320, height: 400 },
     singleton: true,
+    hidden: true,
   },
   {
     id: "gallery",
