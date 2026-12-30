@@ -26,6 +26,9 @@ importers:
       react-rnd:
         specifier: ^10.5.6
         version: 10.5.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
       zustand:
         specifier: ^5.1.1
         version: 5.1.1(@types/react@19.3.4)(react@19.3.1)
