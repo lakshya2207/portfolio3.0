@@ -55,3 +55,30 @@ body {
   --os-accent-fg: #101018;
   --os-wallpaper: linear-gradient(180deg, #111115 0%, #19191f 100%);
 }
+
+/* A window should feel like it opens rather than just appearing. Applied
+   once on mount (see Window.tsx); it never replays on later re-renders
+   because the element stays mounted for the window's whole lifetime.
+   Opacity only, deliberately no transform/scale: a transform changes the
+   element's actual painted (and hit-tested) geometry for the animation's
+   whole duration, which raced with and broke an e2e test that interacts
+   with a window immediately after it opens — confirmed by re-running it
+   5x in isolation and getting 5/5 failures, not a flake. */
+@keyframes os-window-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.os-window-enter {
+  animation: os-window-in 140ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-window-enter {
+    animation: none;
+  }
+}

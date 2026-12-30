@@ -61,17 +61,25 @@ export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
       // source: user `style` is spread last), so it has to be set here, not
       // just in className.
       style={{ zIndex: win.z, display: "flex", flexDirection: "column" }}
-      className={`overflow-hidden rounded-xl border bg-[var(--os-surface)] shadow-xl ${
-        isTop ? "border-[var(--os-accent)]" : "border-[var(--os-border)]"
+      className={`os-window-enter overflow-hidden rounded-xl border bg-[var(--os-surface)] ${
+        isTop
+          ? "border-[var(--os-accent)] shadow-xl"
+          : "border-[var(--os-border)] shadow-md"
       }`}
       role="dialog"
       aria-label={app.title}
     >
       <div
-        className="os-window-titlebar flex h-9 shrink-0 cursor-grab items-center justify-between gap-2 border-b border-[var(--os-border)] bg-[var(--os-surface-2)] px-3 active:cursor-grabbing"
+        className={`os-window-titlebar flex h-9 shrink-0 cursor-grab items-center justify-between gap-2 border-b border-[var(--os-border)] px-3 active:cursor-grabbing ${
+          isTop ? "bg-[var(--os-surface-2)]" : "bg-[var(--os-surface)]"
+        }`}
         onDoubleClick={() => toggleMaximise(win.id)}
       >
-        <span className="flex items-center gap-1.5 truncate text-xs font-medium text-[var(--os-fg)]">
+        <span
+          className={`flex items-center gap-1.5 truncate text-xs font-medium ${
+            isTop ? "text-[var(--os-fg)]" : "text-[var(--os-fg-muted)]"
+          }`}
+        >
           <span aria-hidden="true">{app.icon}</span> {app.title}
         </span>
         <div className="flex items-center gap-1">
