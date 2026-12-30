@@ -12,7 +12,9 @@ export const MAX_PAYLOAD_BYTES = 200 * 1024;
 export const STICKER_IDS = ["star", "heart", "smiley", "sparkle"] as const;
 export type StickerId = (typeof STICKER_IDS)[number];
 
-const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Must be a #RRGGBB color");
+const hexColor = z
+  .string()
+  .regex(/^#[0-9a-fA-F]{6}$/, "Must be a #RRGGBB color");
 
 const point = z.tuple([
   z.number().min(0).max(DRAWING_WIDTH),
@@ -79,6 +81,7 @@ export const postcardSubmissionSchema = z.object({
   // Checked by the submit handler, not treated as a validation error here,
   // so a bot gets a normal-looking "success" instead of a tell.
   honeypot: z.string().optional(),
+  turnstileToken: z.string().min(1),
 });
 
 export type PostcardSubmission = z.infer<typeof postcardSubmissionSchema>;

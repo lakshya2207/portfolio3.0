@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Db } from "mongodb";
-import { getClientIp, hashIp, isRateLimited, MAX_SUBMISSIONS_PER_DAY } from "@/lib/rate-limit";
+import {
+  getClientIp,
+  hashIp,
+  isRateLimited,
+  MAX_SUBMISSIONS_PER_DAY,
+} from "@/lib/rate-limit";
 
 function fakeDb(count: number): Db {
   return {
@@ -47,7 +52,10 @@ describe("hashIp", () => {
 describe("getClientIp", () => {
   it("prefers cf-connecting-ip", () => {
     const request = new Request("https://example.com", {
-      headers: { "cf-connecting-ip": "203.0.113.1", "x-forwarded-for": "198.51.100.1" },
+      headers: {
+        "cf-connecting-ip": "203.0.113.1",
+        "x-forwarded-for": "198.51.100.1",
+      },
     });
     expect(getClientIp(request)).toBe("203.0.113.1");
   });

@@ -20,5 +20,7 @@ export default nextConfig;
 // guard, `next build`/`next start` also ran it, putting production builds
 // into dev mode (HMR, dev overlay) silently.
 if (process.env.NODE_ENV === "development") {
-  import("@opennextjs/cloudflare").then((m) => m.initOpenNextCloudflareForDev());
+  import("@opennextjs/cloudflare").then((m) =>
+    m.initOpenNextCloudflareForDev(),
+  );
 }

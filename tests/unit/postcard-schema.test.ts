@@ -27,6 +27,7 @@ function validSubmission(overrides: Partial<Record<string, unknown>> = {}) {
     name: "Visitor",
     message: "Hello from the gallery!",
     drawing: validDrawing(),
+    turnstileToken: "test-token",
     ...overrides,
   };
 }
@@ -45,7 +46,9 @@ describe("postcardSubmissionSchema", () => {
   });
 
   it("rejects an empty message", () => {
-    const result = postcardSubmissionSchema.safeParse(validSubmission({ message: "" }));
+    const result = postcardSubmissionSchema.safeParse(
+      validSubmission({ message: "" }),
+    );
     expect(result.success).toBe(false);
   });
 
@@ -57,7 +60,9 @@ describe("postcardSubmissionSchema", () => {
   });
 
   it("accepts an empty link", () => {
-    const result = postcardSubmissionSchema.safeParse(validSubmission({ link: "" }));
+    const result = postcardSubmissionSchema.safeParse(
+      validSubmission({ link: "" }),
+    );
     expect(result.success).toBe(true);
   });
 
@@ -78,7 +83,9 @@ describe("postcardSubmissionSchema", () => {
   it("rejects a stroke color that isn't #RRGGBB", () => {
     const drawing = validDrawing();
     drawing.elements[0].color = "red";
-    const result = postcardSubmissionSchema.safeParse(validSubmission({ drawing }));
+    const result = postcardSubmissionSchema.safeParse(
+      validSubmission({ drawing }),
+    );
     expect(result.success).toBe(false);
   });
 
@@ -86,19 +93,25 @@ describe("postcardSubmissionSchema", () => {
     const drawing = validDrawing();
     // @ts-expect-error -- intentionally malformed for the test
     drawing.elements[0].points = [[DRAWING_WIDTH + 1, 10, 0.5]];
-    const result = postcardSubmissionSchema.safeParse(validSubmission({ drawing }));
+    const result = postcardSubmissionSchema.safeParse(
+      validSubmission({ drawing }),
+    );
     expect(result.success).toBe(false);
   });
 
   it("rejects more than the max element count", () => {
     const drawing = validDrawing(MAX_ELEMENTS + 1);
-    const result = postcardSubmissionSchema.safeParse(validSubmission({ drawing }));
+    const result = postcardSubmissionSchema.safeParse(
+      validSubmission({ drawing }),
+    );
     expect(result.success).toBe(false);
   });
 
   it("rejects a drawing with the wrong version", () => {
     const drawing = { ...validDrawing(), v: 2 };
-    const result = postcardSubmissionSchema.safeParse(validSubmission({ drawing }));
+    const result = postcardSubmissionSchema.safeParse(
+      validSubmission({ drawing }),
+    );
     expect(result.success).toBe(false);
   });
 });

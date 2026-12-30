@@ -17,6 +17,7 @@ export const collabSubmissionSchema = z
     budget: z.string().trim().max(100).optional(),
     reference: z.union([httpsUrl, z.literal("")]).optional(),
     honeypot: z.string().optional(),
+    turnstileToken: z.string().min(1),
   })
   .refine((data) => data.type === "sketch" || !data.budget, {
     message: "Budget only applies to a sketch commission",

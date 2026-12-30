@@ -27,7 +27,11 @@ export function getClientIp(request: Request): string {
   return forwardedFor?.split(",")[0]?.trim() ?? "unknown";
 }
 
-export async function isRateLimited(db: Db, collection: string, ipHash: string): Promise<boolean> {
+export async function isRateLimited(
+  db: Db,
+  collection: string,
+  ipHash: string,
+): Promise<boolean> {
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
   const count = await db
     .collection(collection)

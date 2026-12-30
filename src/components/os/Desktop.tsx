@@ -7,6 +7,7 @@ import { useNotificationStore } from "@/lib/os/notification-store";
 import { DesktopIcon } from "@/components/os/DesktopIcon";
 import { Window } from "@/components/os/Window";
 import { Taskbar } from "@/components/os/Taskbar";
+import { GalleryWidget } from "@/components/os/GalleryWidget";
 
 const POSTCARD_NUDGE_DELAY_MS = 30_000;
 
@@ -61,6 +62,8 @@ export function Desktop() {
       {Object.values(windows).map((win) => (
         <Window key={win.id} win={win} isTop={win.id === topWindowId} />
       ))}
+
+      <GalleryWidget onOpen={() => open("gallery")} />
 
       <Taskbar />
     </main>

@@ -7,6 +7,7 @@ function validSubmission(overrides: Partial<Record<string, unknown>> = {}) {
     email: "visitor@example.com",
     type: "jam",
     idea: "I would love to jam on some music together sometime soon.",
+    turnstileToken: "test-token",
     ...overrides,
   };
 }
@@ -18,17 +19,23 @@ describe("collabSubmissionSchema", () => {
   });
 
   it("rejects an invalid email", () => {
-    const result = collabSubmissionSchema.safeParse(validSubmission({ email: "not-an-email" }));
+    const result = collabSubmissionSchema.safeParse(
+      validSubmission({ email: "not-an-email" }),
+    );
     expect(result.success).toBe(false);
   });
 
   it("rejects an idea shorter than 20 characters", () => {
-    const result = collabSubmissionSchema.safeParse(validSubmission({ idea: "too short" }));
+    const result = collabSubmissionSchema.safeParse(
+      validSubmission({ idea: "too short" }),
+    );
     expect(result.success).toBe(false);
   });
 
   it("rejects an unknown type", () => {
-    const result = collabSubmissionSchema.safeParse(validSubmission({ type: "not-a-type" }));
+    const result = collabSubmissionSchema.safeParse(
+      validSubmission({ type: "not-a-type" }),
+    );
     expect(result.success).toBe(false);
   });
 
