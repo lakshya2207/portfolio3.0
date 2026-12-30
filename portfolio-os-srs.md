@@ -323,17 +323,21 @@ Save to the database first, then email the owner. If email fails, the request is
 
 ## 10. Data and server
 
+> **Amended by the owner:** the database is MongoDB, not Postgres (owner's
+> call — no SQL background, already has a Mongo instance to work with). The
+> collections below are the Postgres schema translated to documents; verify
+> Better Auth's MongoDB adapter against its official docs (AGENTS.md rule 8)
+> when Phase 3 actually starts, since it isn't installed yet.
+
 ```
-postcards(id uuid pk, name text, message text, link text null, drawing jsonb,
-          status enum[pending,approved,rejected] default pending,
-          featured bool default false, ip_hash text, created_at, reviewed_at)
-  index (status, created_at desc)
+postcards: { _id, name, message, link?, drawing (object), status: "pending"|"approved"|"rejected" (default "pending"),
+            featured: bool (default false), ip_hash, created_at, reviewed_at? }
+  index: { status: 1, created_at: -1 }
 
-collab_requests(id uuid pk, type enum, name, email, idea, timeline null,
-          budget null, reference null, status enum[new,replied,closed],
-          ip_hash, created_at)
+collab_requests: { _id, type, name, email, idea, timeline?, budget?, reference?,
+            status: "new"|"replied"|"closed", ip_hash, created_at }
 
-+ Better Auth tables (user, session, account, verification)
++ Better Auth collections (user, session, account, verification) via its MongoDB adapter
 ```
 
 | Operation | Access |
@@ -348,7 +352,7 @@ Admin = one allow-listed numeric GitHub account ID. Every admin action re-checks
 
 ### Environment variables
 ```
-DATABASE_URL=
+MONGODB_URI=
 BETTER_AUTH_SECRET=
 BETTER_AUTH_URL=
 GITHUB_CLIENT_ID=

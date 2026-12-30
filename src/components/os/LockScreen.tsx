@@ -2,8 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-
-const OWNER_NAME = "Lakshya Sharma";
+import { profile } from "@/content/profile";
 
 export function LockScreen({
   onUnlock,
@@ -35,15 +34,15 @@ export function LockScreen({
             pre-sized local asset; next/image's optimizer needs sharp, which
             isn't available in this Cloudflare Workers build. */}
         <img
-          src="/images/owner-avatar.webp"
-          alt={OWNER_NAME}
+          src={profile.photo}
+          alt={profile.name}
           width={140}
           height={140}
           className="h-[140px] w-[140px] rounded-full object-cover shadow-xl ring-1 ring-[var(--os-border)]"
         />
         <div className="flex flex-col gap-1">
           <h1 className="text-3xl font-semibold text-[var(--os-fg)]">
-            {OWNER_NAME}
+            {profile.name}
           </h1>
           <span className="text-sm text-[var(--os-fg-muted)]">
             A portfolio that works like a desktop
