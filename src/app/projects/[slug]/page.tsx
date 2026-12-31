@@ -32,7 +32,12 @@ export default async function ProjectPage({
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-6 p-8 text-[var(--os-fg)]">
       <div>
-        <h1 className="text-2xl font-semibold">{project.name}</h1>
+        <div className="flex items-baseline justify-between gap-2">
+          <h1 className="text-2xl font-semibold">{project.name}</h1>
+          <span className="shrink-0 text-xs text-[var(--os-fg-muted)]">
+            {project.builtAt}
+          </span>
+        </div>
         <p className="text-sm text-[var(--os-fg-muted)]">{project.oneLiner}</p>
       </div>
 

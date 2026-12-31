@@ -7,6 +7,8 @@ export interface Project {
   category: ProjectCategory;
   /** One line shown on the card. */
   oneLiner: string;
+  /** When this was built, owner-supplied freeform text (e.g. "2024" or "Jan 2024"). */
+  builtAt: string;
   /** Path under /public, e.g. "/projects/foo/cover.png". */
   cover: string;
   tech: string[];
@@ -30,6 +32,8 @@ export const projects: Project[] = [
     category: "main",
     oneLiner:
       "Search a product once and see the same item across stores with current prices, plus an outfit builder.",
+    // TODO_OWNER: when did you build this?
+    builtAt: "TODO_OWNER",
     cover: "/projects/shopthumb/cover.png",
     tech: [
       "Next.js",
@@ -68,6 +72,8 @@ export const projects: Project[] = [
     category: "main",
     oneLiner:
       "A music-based social platform that connects people through shared listening habits.",
+    // TODO_OWNER: when did you build this?
+    builtAt: "TODO_OWNER",
     cover: "/projects/connectify/cover.png",
     tech: ["MERN", "Spotify API", "AWS S3", "Socket.IO", "JWT", "Nodemailer"],
     // TODO_OWNER: no demo/source link was given for this one — add one if it's live or public.
@@ -88,6 +94,8 @@ export const projects: Project[] = [
     category: "experiments",
     oneLiner:
       "A music app that uses AI to classify bhajans by raga and time of day and plays what suits the moment.",
+    // TODO_OWNER: when did you build this?
+    builtAt: "TODO_OWNER",
     cover: "/projects/ai-bhajan-player/cover.png",
     tech: ["Next.js", "LLM-based classification"],
     demoUrl: "https://music-maala.vercel.app/",
@@ -105,6 +113,8 @@ export const projects: Project[] = [
     name: "Portfolio 2.0",
     category: "practice",
     oneLiner: "A portfolio shaped like a Windows desktop.",
+    // TODO_OWNER: when did you build this?
+    builtAt: "TODO_OWNER",
     cover: "/projects/portfolio-2/cover.png",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
     demoUrl: "https://lakshyasharmaportfolio.vercel.app/",
@@ -123,6 +133,8 @@ export const projects: Project[] = [
     category: "practice",
     oneLiner:
       "A B2B sales product built from scratch at ERPDaddy and sold to 8\u201310 customers.",
+    // TODO_OWNER: when did you build this?
+    builtAt: "TODO_OWNER",
     cover: "/projects/uniqgrow/cover.png",
     tech: [
       "MERN",

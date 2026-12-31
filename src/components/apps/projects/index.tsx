@@ -32,9 +32,14 @@ export default function ProjectsApp() {
                     className="h-32 w-full rounded-md bg-[var(--os-surface-2)] object-cover"
                   />
                   <div>
-                    <p className="text-sm font-medium text-[var(--os-fg)]">
-                      {project.name}
-                    </p>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="text-sm font-medium text-[var(--os-fg)]">
+                        {project.name}
+                      </p>
+                      <span className="shrink-0 text-[11px] text-[var(--os-fg-muted)]">
+                        {project.builtAt}
+                      </span>
+                    </div>
                     <p className="text-xs text-[var(--os-fg-muted)]">
                       {project.oneLiner}
                     </p>
