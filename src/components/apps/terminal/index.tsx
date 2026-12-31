@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { useWindowStore } from "@/lib/os/window-store";
 import { useSettingsStore } from "@/lib/os/settings-store";
+import { useNotificationStore } from "@/lib/os/notification-store";
 import { completeTerminalInput, runTerminalCommand } from "./commands";
 
 interface LogLine {
@@ -17,6 +18,7 @@ const WELCOME: LogLine[] = [
 export default function TerminalApp() {
   const open = useWindowStore((s) => s.open);
   const setTheme = useSettingsStore((s) => s.setTheme);
+  const pushNotification = useNotificationStore((s) => s.push);
   const [lines, setLines] = useState<LogLine[]>(WELCOME);
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -46,6 +48,12 @@ export default function TerminalApp() {
         break;
       case "clear":
         setLines([]);
+        break;
+      case "easter-egg":
+        pushNotification({
+          title: "You found a secret command",
+          body: "sudo doesn't work here, but you earned a cookie. 🍪",
+        });
         break;
     }
   }

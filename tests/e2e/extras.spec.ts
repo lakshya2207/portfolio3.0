@@ -101,8 +101,15 @@ test.describe("Terminal", () => {
     await input.fill("theme orchard");
     await input.press("Enter");
     await expect(
-      page.getByText("Orchard arrives in a later phase", { exact: false }),
+      page.getByText("Switching to Orchard", { exact: false }),
     ).toBeVisible();
+    // The switch is real, not just an acknowledgement: Orchard's top bar +
+    // dock replace the Panes taskbar, which has no web-search box.
+    await expect(page.getByPlaceholder("Search")).not.toBeVisible();
+
+    await input.fill("theme panes");
+    await input.press("Enter");
+    await expect(page.getByPlaceholder("Search")).toBeVisible();
 
     await input.fill("1 + 1");
     await input.press("Enter");

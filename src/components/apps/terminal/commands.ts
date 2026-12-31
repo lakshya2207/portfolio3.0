@@ -16,7 +16,8 @@ export const COMMAND_NAMES = [
 export type TerminalAction =
   | { type: "open"; appId: string }
   | { type: "set-theme"; theme: ThemeName }
-  | { type: "clear" };
+  | { type: "clear" }
+  | { type: "easter-egg" };
 
 export interface TerminalResult {
   lines: string[];
@@ -103,6 +104,14 @@ export function runTerminalCommand(rawInput: string): TerminalResult {
       }
       return { lines: ["Usage: theme <panes|orchard>."] };
     }
+
+    // A deliberately undocumented easter egg: not in COMMAND_NAMES, HELP_LINES
+    // or tab completion, so it only turns up for someone who actually types it.
+    case "sudo":
+      return {
+        lines: ["Permission denied: you're a visitor here, not root. 🍪"],
+        action: { type: "easter-egg" },
+      };
 
     default:
       return { lines: [`Command not found: ${command}. Type \`help\` for a list.`] };
