@@ -6,6 +6,7 @@ import { getApp } from "@/lib/os/registry";
 import { StartMenu } from "@/components/os/StartMenu";
 import { useClock } from "@/lib/os/use-clock";
 import { FaWindows } from "react-icons/fa";
+import { HiMagnifyingGlass } from "react-icons/hi2";
 
 // The actual Windows logo, not an original glyph: an explicit, owner-
 // authorised exception to AGENTS.md rule 7 for this one icon (see that
@@ -41,17 +42,18 @@ function WebSearch() {
       <label htmlFor="taskbar-search" className="sr-only">
         Search the web
       </label>
-      <div className="flex h-8 w-44 items-center gap-1.5 rounded border border-[var(--os-border)] bg-[var(--os-surface-2)] px-2.5">
-        <span aria-hidden="true" className="text-xs text-[var(--os-fg-muted)]">
-          &#128269;
-        </span>
+      <div className="flex h-9 w-48 items-center gap-2 rounded-full bg-[var(--os-surface-2)] px-3.5">
+        <HiMagnifyingGlass
+          aria-hidden="true"
+          className="h-4 w-4 shrink-0 text-[var(--os-fg-muted)]"
+        />
         <input
           id="taskbar-search"
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search the web"
-          className="w-full min-w-0 bg-transparent text-xs text-[var(--os-fg)] placeholder:text-[var(--os-fg-muted)] focus:outline-none"
+          placeholder="Search"
+          className="w-full min-w-0 bg-transparent text-sm text-[var(--os-fg)] placeholder:text-[var(--os-fg-muted)] focus:outline-none"
         />
       </div>
     </form>
