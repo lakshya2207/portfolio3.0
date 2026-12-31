@@ -56,6 +56,17 @@ body {
   --os-wallpaper: linear-gradient(180deg, #111115 0%, #19191f 100%);
 }
 
+/* Unlike a button, a browser shows a text input's default focus outline on
+   a plain mouse click, not only keyboard focus (it treats any focus of an
+   editable field as "visible-worthy"), which doubled up on these inputs'
+   own border. The buttons and icons across the shell keep their
+   focus-visible outline for keyboard users; this is about text inputs only. */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
 /* A window should feel like it opens rather than just appearing. Applied
    once on mount (see Window.tsx); it never replays on later re-renders
    because the element stays mounted for the window's whole lifetime.

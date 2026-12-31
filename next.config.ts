@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   // cacheComponents/partialPrefetching are off: the OpenNext Cloudflare
   // adapter warns Cache Components aren't fully supported yet
   // (https://github.com/opennextjs/opennextjs-cloudflare/pull/1318).
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {
