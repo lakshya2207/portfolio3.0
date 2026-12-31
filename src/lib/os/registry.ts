@@ -73,17 +73,15 @@ export const APP_REGISTRY: AppDefinition[] = [
     singleton: true,
   },
   {
-    // Phase 4 (Creator side) is deferred; hidden keeps the stub open-able
-    // by id/deep-link without showing an icon anywhere. Un-hide when that
-    // phase is actually built out.
+    // Pulled forward from the otherwise-deferred Phase 4 (Creator side) as
+    // a single Spotify-embed app, ahead of the rest of that phase.
     id: "music",
     title: "Music",
     icon: "🎵",
     component: () => import("@/components/apps/music"),
-    defaultSize: { width: 480, height: 480 },
-    minSize: { width: 320, height: 360 },
+    defaultSize: { width: 440, height: 560 },
+    minSize: { width: 340, height: 420 },
     singleton: true,
-    hidden: true,
   },
   {
     id: "sketchbook",
