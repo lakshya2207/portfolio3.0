@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 async function gotoDesktop(page: Page) {
   await page.goto("/");
@@ -65,5 +66,20 @@ test.describe("Visitors' Gallery", () => {
     // never will in this headless run with no live site key context — so
     // deliberately not clicking Send here (no real submission network call).
     await expect(page.getByRole("button", { name: "Send" })).toBeDisabled();
+  });
+
+  test("has no serious accessibility violations, including its failed-to-load state (SRS 15)", async ({
+    page,
+  }) => {
+    await gotoDesktop(page);
+    await page
+      .getByRole("button", { name: "Open Visitors' Gallery" })
+      .dblclick();
+    await expect(
+      page.getByText("The gallery couldn't load right now."),
+    ).toBeVisible();
+
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations).toEqual([]);
   });
 });
