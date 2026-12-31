@@ -12,11 +12,15 @@ function AppSkeleton() {
   );
 }
 
+// Full title-bar height and no corner rounding of their own, like real OS
+// caption buttons: they're meant to span the strip edge to edge, with the
+// close button's top-right corner clipped by the window's own rounded
+// corner (via the Rnd root's overflow-hidden) rather than rounded itself.
 const buttonClass =
-  "flex h-6 w-6 items-center justify-center rounded text-sm leading-none text-[var(--os-fg-muted)] hover:bg-[var(--os-surface)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]";
+  "flex h-full w-11 items-center justify-center text-sm leading-none text-[var(--os-fg-muted)] hover:bg-[var(--os-surface)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline focus-visible:outline-[var(--os-accent)]";
 
 const closeButtonClass =
-  "flex h-6 w-6 items-center justify-center rounded text-sm leading-none text-[var(--os-fg-muted)] hover:bg-red-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]";
+  "flex h-full w-11 items-center justify-center text-sm leading-none text-[var(--os-fg-muted)] hover:bg-red-500 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline focus-visible:outline-[var(--os-accent)]";
 
 export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
   const app = getApp(win.appId);
@@ -70,7 +74,7 @@ export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
       aria-label={app.title}
     >
       <div
-        className={`os-window-titlebar flex h-9 shrink-0 cursor-grab items-center justify-between gap-2 border-b border-[var(--os-border)] px-3 active:cursor-grabbing ${
+        className={`os-window-titlebar flex h-9 shrink-0 cursor-grab items-center justify-between gap-2 border-b border-[var(--os-border)] pl-3 active:cursor-grabbing ${
           isTop ? "bg-[var(--os-surface-2)]" : "bg-[var(--os-surface)]"
         }`}
         onDoubleClick={() => toggleMaximise(win.id)}
@@ -82,7 +86,7 @@ export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
         >
           <span aria-hidden="true">{app.icon}</span> {app.title}
         </span>
-        <div className="flex items-center gap-1">
+        <div className="flex items-stretch self-stretch">
           <button
             type="button"
             aria-label="Minimise"
