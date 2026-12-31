@@ -21,7 +21,7 @@ export default function ProjectsApp() {
               {inCategory.map((project) => (
                 <div
                   key={project.slug}
-                  className="flex flex-col gap-2 rounded-lg border border-[var(--os-border)] bg-[var(--os-surface)] p-3"
+                  className="flex w-full max-w-[480px] flex-col gap-2 rounded-lg border border-[var(--os-border)] bg-[var(--os-surface)] p-3"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- small
                       local asset; next/image's optimizer needs sharp, unavailable
