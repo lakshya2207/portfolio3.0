@@ -84,7 +84,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-bhajan-player",
-    name: "AI Bhajan Player",
+    name: "music-maala",
     category: "experiments",
     oneLiner:
       "A music app that uses AI to classify bhajans by raga and time of day and plays what suits the moment.",
