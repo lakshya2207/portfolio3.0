@@ -11,8 +11,10 @@ test.describe("Files", () => {
   test("opens a project file and launches the Projects app (read-only tree)", async ({
     page,
   }) => {
-    await gotoDesktop(page);
-    await page.getByRole("button", { name: "Open Files" }).dblclick();
+    // Files is hidden from the desktop/Start menu/dock at the owner's
+    // request, but still open-able by id (registry.tsx) — a deep link is
+    // how a visitor (or this test) reaches it.
+    await page.goto("/app/files");
 
     await expect(
       page.getByRole("button", { name: "ShopThumb.project" }),
@@ -64,10 +66,8 @@ test.describe("Browser", () => {
     ).toBeVisible();
 
     // A tab verified to allow framing renders an iframe instead.
-    await page.getByRole("tab", { name: "AI Bhajan Player" }).click();
-    await expect(
-      page.locator('iframe[title="AI Bhajan Player"]'),
-    ).toBeVisible();
+    await page.getByRole("tab", { name: "music-maala" }).click();
+    await expect(page.locator('iframe[title="music-maala"]')).toBeVisible();
   });
 
   test("the search box opens Google in a new tab, never embedded", async ({

@@ -75,12 +75,18 @@ export function OsRoot({ deepLinkAppId }: { deepLinkAppId?: string }) {
 
   // Sign-out flips hasSignedIn off from inside the desktop (Start menu); react
   // to it here so the visitor is dropped straight back to the lock screen.
+  // Skipped for a deep link: on a first-ever visit, hasSignedIn is still
+  // false when this effect's closure is captured (the mount effect above
+  // calls setSignedIn(true), but that update lands in a later render, not
+  // this one), so without this guard a fresh deep link would bounce straight
+  // back to the lock screen instead of staying on the desktop.
   useEffect(() => {
+    if (deepLinkAppId) return;
     if (phase === "desktop" && !hasSignedIn) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setPhase("lock");
     }
-  }, [phase, hasSignedIn]);
+  }, [phase, hasSignedIn, deepLinkAppId]);
 
   // WM-7: the focused app's URL is kept in sync, cosmetically only (so the
   // address bar is bookmarkable/shareable). This deliberately bypasses

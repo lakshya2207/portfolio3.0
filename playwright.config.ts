@@ -1,5 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
 
+// Overridable so a local run can target a spare port (e.g. E2E_PORT=3001)
+// instead of 3000, which is usually occupied by a dev server someone's
+// already running — reuseExistingServer below would otherwise silently
+// attach to that instead of this suite's own build.
+const PORT = process.env.E2E_PORT ?? "3000";
+
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
@@ -10,12 +16,12 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 1,
   reporter: "html",
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: `http://localhost:${PORT}`,
     trace: "on-first-retry",
   },
   webServer: {
-    command: "pnpm build && pnpm start",
-    url: "http://localhost:3000",
+    command: `pnpm build && pnpm exec next start -p ${PORT}`,
+    url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

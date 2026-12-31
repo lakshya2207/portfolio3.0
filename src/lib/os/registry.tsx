@@ -175,6 +175,9 @@ export const APP_REGISTRY: AppDefinition[] = [
     defaultSize: { width: 560, height: 440 },
     minSize: { width: 360, height: 320 },
     singleton: true,
+    // Hidden for now at the owner's request (2026-12-31) — still open-able
+    // by id, just not shown as a desktop icon/Start entry/dock slot.
+    hidden: true,
   },
   {
     id: "settings",

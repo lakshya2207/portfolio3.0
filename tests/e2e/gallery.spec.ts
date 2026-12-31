@@ -8,19 +8,28 @@ async function gotoDesktop(page: Page) {
   await expect(page.getByRole("button", { name: "Sign in" })).not.toBeVisible();
 }
 
+/** Simulates SRS E2E test 5's "database unreachable" case deterministically,
+ * regardless of whether this machine's own .env.local happens to have a
+ * working MONGODB_URI (on a dev box with real credentials configured, the
+ * request would otherwise just succeed). */
+async function simulateDbDown(page: Page) {
+  await page.route("**/api/postcards*", (route) =>
+    route.fulfill({ status: 503, body: "{}" }),
+  );
+}
+
 test.describe("Visitors' Gallery", () => {
   test("opens from the desktop and shows a friendly state when the database is unreachable (SRS E2E 5)", async ({
     page,
   }) => {
+    await simulateDbDown(page);
     await gotoDesktop(page);
     await page
       .getByRole("button", { name: "Open Visitors' Gallery" })
       .dblclick();
 
-    // In this test environment MONGODB_URI isn't wired into `next start`
-    // (only `next dev` loads .dev.vars) — exactly the "database unreachable"
-    // case SRS E2E test 5 asks for: the rest of the desktop still works, and
-    // the gallery itself fails softly with a retry instead of crashing.
+    // The rest of the desktop still works, and the gallery itself fails
+    // softly with a retry instead of crashing.
     await expect(
       page.getByText("The gallery couldn't load right now."),
     ).toBeVisible();
@@ -71,6 +80,7 @@ test.describe("Visitors' Gallery", () => {
   test("has no serious accessibility violations, including its failed-to-load state (SRS 15)", async ({
     page,
   }) => {
+    await simulateDbDown(page);
     await gotoDesktop(page);
     await page
       .getByRole("button", { name: "Open Visitors' Gallery" })

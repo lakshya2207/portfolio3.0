@@ -73,7 +73,11 @@ export function GalleryWidget({
     <button
       type="button"
       onClick={onOpen}
-      aria-label="Open Visitors' Gallery"
+      // Distinct from (not just suffixed onto) the desktop icon's "Open
+      // Visitors' Gallery" — same destination, different trigger — so a
+      // substring-based accessible-name query can't match both when they're
+      // on screen at once, and a screen reader user can tell them apart.
+      aria-label="Recent postcards from the Visitors' Gallery"
       className={`absolute right-3 z-10 flex gap-1 rounded border border-[var(--os-border)] bg-[var(--os-surface)]/90 p-2 backdrop-blur ${topClassName}`}
     >
       {cards.map((card) => (
