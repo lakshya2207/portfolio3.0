@@ -86,7 +86,7 @@ export function LockScreen({
             onChange={(e) => setName(e.target.value)}
             placeholder="Enter your name to continue"
             autoComplete="off"
-            className="w-full rounded border border-[var(--os-border)] bg-[var(--os-surface)] px-4 py-2.5 text-center text-sm text-[var(--os-fg)] shadow-inner placeholder:text-[var(--os-fg-muted)]"
+            className="w-full rounded border border-[var(--os-border)] bg-[var(--os-surface)] px-4 py-2.5 text-center text-sm text-[var(--os-fg)] placeholder:text-[var(--os-fg-muted)]"
           />
           <button
             type="submit"
