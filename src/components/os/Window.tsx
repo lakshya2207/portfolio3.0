@@ -17,10 +17,10 @@ function AppSkeleton() {
 // close button's top-right corner clipped by the window's own rounded
 // corner (via the Rnd root's overflow-hidden) rather than rounded itself.
 const buttonClass =
-  "flex h-full w-11 items-center justify-center text-sm leading-none text-[var(--os-fg-muted)] hover:bg-[var(--os-surface)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline focus-visible:outline-[var(--os-accent)]";
+  "flex h-full w-11 items-center justify-center text-base leading-none text-[var(--os-fg-muted)] hover:bg-[var(--os-surface)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline focus-visible:outline-[var(--os-accent)]";
 
 const closeButtonClass =
-  "flex h-full w-11 items-center justify-center text-sm leading-none text-[var(--os-fg-muted)] hover:bg-red-500 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline focus-visible:outline-[var(--os-accent)]";
+  "flex h-full w-11 items-center justify-center text-base leading-none text-[var(--os-fg-muted)] hover:bg-red-500 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline focus-visible:outline-[var(--os-accent)]";
 
 export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
   const app = getApp(win.appId);
@@ -80,7 +80,7 @@ export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
         onDoubleClick={() => toggleMaximise(win.id)}
       >
         <span
-          className={`flex items-center gap-1.5 truncate text-xs font-medium ${
+          className={`flex items-center gap-1.5 truncate text-sm font-medium ${
             isTop ? "text-[var(--os-fg)]" : "text-[var(--os-fg-muted)]"
           }`}
         >
