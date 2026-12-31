@@ -15,7 +15,7 @@ export function DesktopIcon({
   return (
     <button
       type="button"
-      className="flex h-24 w-20 flex-col items-center gap-1 rounded-md p-1.5 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
+      className="flex h-24 w-20 flex-col items-center gap-1 rounded p-1.5 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
       style={{
         backgroundColor: selected ? "var(--os-selection)" : "transparent",
       }}
@@ -36,7 +36,7 @@ export function DesktopIcon({
     >
       <span
         aria-hidden="true"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--os-surface)]/85 text-2xl shadow-sm ring-1 ring-black/5 backdrop-blur-sm"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-[var(--os-surface)]/85 text-2xl shadow-sm ring-1 ring-black/5 backdrop-blur-sm"
       >
         {app.icon}
       </span>

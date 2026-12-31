@@ -26,7 +26,7 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
       ref={menuRef}
       role="menu"
       aria-label="Start menu"
-      className="absolute bottom-12 left-2 flex w-72 flex-col overflow-hidden rounded-xl border border-[var(--os-border)] bg-[var(--os-surface)] shadow-2xl"
+      className="absolute bottom-12 left-2 flex w-72 flex-col overflow-hidden rounded-lg border border-[var(--os-border)] bg-[var(--os-surface)] shadow-2xl"
     >
       <div className="flex items-center gap-3 border-b border-[var(--os-border)] bg-[var(--os-surface-2)] px-4 py-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- a small,
@@ -59,11 +59,11 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
               open(app.id);
               onClose();
             }}
-            className="flex items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-[var(--os-fg)] hover:bg-[var(--os-surface-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
+            className="flex items-center gap-2.5 rounded px-3 py-2 text-left text-sm text-[var(--os-fg)] hover:bg-[var(--os-surface-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
           >
             <span
               aria-hidden="true"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--os-surface-2)] text-sm"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-[var(--os-surface-2)] text-sm"
             >
               {app.icon}
             </span>
@@ -77,11 +77,11 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
           type="button"
           role="menuitem"
           onClick={handleSignOut}
-          className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-[var(--os-fg)] hover:bg-red-500/10 hover:text-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
+          className="flex w-full items-center gap-2.5 rounded px-3 py-2 text-left text-sm text-[var(--os-fg)] hover:bg-red-500/10 hover:text-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
         >
           <span
             aria-hidden="true"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--os-surface-2)] text-sm"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-[var(--os-surface-2)] text-sm"
           >
             &#9211;
           </span>

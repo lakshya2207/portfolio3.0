@@ -61,7 +61,7 @@ export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
       // source: user `style` is spread last), so it has to be set here, not
       // just in className.
       style={{ zIndex: win.z, display: "flex", flexDirection: "column" }}
-      className={`os-window-enter overflow-hidden rounded-xl border bg-[var(--os-surface)] ${
+      className={`os-window-enter overflow-hidden rounded-lg border bg-[var(--os-surface)] ${
         isTop
           ? "border-[var(--os-accent)] shadow-xl"
           : "border-[var(--os-border)] shadow-md"

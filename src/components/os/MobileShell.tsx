@@ -32,7 +32,7 @@ export function MobileShell() {
             type="button"
             onClick={() => minimise(current.id)}
             aria-label="Back to home"
-            className="flex h-11 min-w-11 items-center justify-center rounded-md px-2 text-sm text-[var(--os-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
+            className="flex h-11 min-w-11 items-center justify-center rounded px-2 text-sm text-[var(--os-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
           >
             &larr; Back
           </button>
@@ -59,7 +59,7 @@ export function MobileShell() {
             key={app.id}
             type="button"
             onClick={() => open(app.id)}
-            className="flex min-h-11 flex-col items-center gap-1 rounded-md p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
+            className="flex min-h-11 flex-col items-center gap-1 rounded p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
           >
             <span className="text-2xl" aria-hidden="true">
               {app.icon}
@@ -77,7 +77,7 @@ export function MobileShell() {
             type="button"
             onClick={() => open(app.id)}
             aria-label={`Open ${app.title}`}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
+            className="flex h-11 w-11 items-center justify-center rounded text-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
           >
             <span aria-hidden="true">{app.icon}</span>
           </button>

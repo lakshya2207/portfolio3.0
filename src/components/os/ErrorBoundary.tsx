@@ -30,7 +30,7 @@ export class AppErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={() => this.setState({ hasError: false })}
-            className="rounded-full bg-[var(--os-surface-2)] px-3 py-1 text-xs font-medium text-[var(--os-fg)]"
+            className="rounded bg-[var(--os-surface-2)] px-3 py-1 text-xs font-medium text-[var(--os-fg)]"
           >
             Try again
           </button>

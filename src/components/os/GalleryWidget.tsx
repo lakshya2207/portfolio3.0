@@ -67,7 +67,7 @@ export function GalleryWidget({ onOpen }: { onOpen: () => void }) {
       type="button"
       onClick={onOpen}
       aria-label="Open Visitors' Gallery"
-      className="absolute top-3 right-3 z-10 flex gap-1 rounded-md border border-[var(--os-border)] bg-[var(--os-surface)]/90 p-2 backdrop-blur"
+      className="absolute top-3 right-3 z-10 flex gap-1 rounded border border-[var(--os-border)] bg-[var(--os-surface)]/90 p-2 backdrop-blur"
     >
       {cards.map((card) => (
         <PostcardArt

@@ -61,7 +61,7 @@ export function Taskbar() {
         onClick={() => setStartOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={startOpen}
-        className={`flex shrink-0 items-center gap-2 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)] ${
+        className={`flex shrink-0 items-center gap-2 rounded px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)] ${
           startOpen
             ? "bg-[var(--os-accent)] text-[var(--os-accent-fg)]"
             : "text-[var(--os-fg)] hover:bg-[var(--os-surface-2)]"
@@ -99,7 +99,7 @@ export function Taskbar() {
                     : focus(win.id)
               }
               aria-pressed={active}
-              className={`relative flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)] ${
+              className={`relative flex shrink-0 items-center gap-1.5 rounded px-2 py-1.5 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)] ${
                 active
                   ? "bg-[var(--os-surface-2)] text-[var(--os-fg)]"
                   : "text-[var(--os-fg-muted)] hover:bg-[var(--os-surface-2)]"

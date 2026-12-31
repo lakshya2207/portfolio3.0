@@ -52,7 +52,7 @@ export function LockScreen({
 
       <Clock />
 
-      <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-5 rounded-2xl border border-[var(--os-border)] bg-[var(--os-surface)]/80 p-8 shadow-2xl backdrop-blur-xl">
+      <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-5 rounded-lg border border-[var(--os-border)] bg-[var(--os-surface)]/80 p-8 shadow-2xl backdrop-blur-xl">
         {/* eslint-disable-next-line @next/next/no-img-element -- a small,
             pre-sized local asset; next/image's optimizer needs sharp, which
             isn't available in this Cloudflare Workers build. */}
@@ -86,11 +86,11 @@ export function LockScreen({
             onChange={(e) => setName(e.target.value)}
             placeholder="Enter your name to continue"
             autoComplete="off"
-            className="w-full rounded-lg border border-[var(--os-border)] bg-[var(--os-surface)] px-4 py-2.5 text-center text-sm text-[var(--os-fg)] shadow-inner placeholder:text-[var(--os-fg-muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
+            className="w-full rounded border border-[var(--os-border)] bg-[var(--os-surface)] px-4 py-2.5 text-center text-sm text-[var(--os-fg)] shadow-inner placeholder:text-[var(--os-fg-muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
           />
           <button
             type="submit"
-            className="w-full rounded-lg bg-[var(--os-accent)] px-8 py-2.5 text-sm font-medium text-[var(--os-accent-fg)] shadow-md transition-transform hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--os-accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="w-full rounded bg-[var(--os-accent)] px-8 py-2.5 text-sm font-medium text-[var(--os-accent-fg)] shadow-md transition-transform hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--os-accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             Sign in
           </button>
