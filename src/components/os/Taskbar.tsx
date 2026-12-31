@@ -5,22 +5,17 @@ import { useWindowStore } from "@/lib/os/window-store";
 import { getApp } from "@/lib/os/registry";
 import { StartMenu } from "@/components/os/StartMenu";
 import { useClock } from "@/lib/os/use-clock";
+import { HiSquares2X2 } from "react-icons/hi2";
 
-// An original four-pane glyph for the Start button (the OS's own theme is
-// literally named "panes") rather than any real OS's logo, per AGENTS.md's
-// "create an original OS identity inspired by them."
+// A generic "app grid" glyph (Heroicons' own icon, used across many
+// products for exactly this), not any specific OS's trademarked logo, per
+// AGENTS.md's "create an original OS identity inspired by them."
 function StartGlyph({ inverted }: { inverted: boolean }) {
-  const tile = `rounded-[2px] ${inverted ? "bg-[var(--os-accent-fg)]" : "bg-[var(--os-accent)]"}`;
   return (
-    <span
+    <HiSquares2X2
       aria-hidden="true"
-      className="grid h-3.5 w-3.5 shrink-0 grid-cols-2 grid-rows-2 gap-0.5"
-    >
-      <span className={tile} />
-      <span className={tile} />
-      <span className={tile} />
-      <span className={tile} />
-    </span>
+      className={`h-4 w-4 shrink-0 ${inverted ? "text-[var(--os-accent-fg)]" : "text-[var(--os-accent)]"}`}
+    />
   );
 }
 
@@ -116,6 +111,7 @@ export function Taskbar() {
       <button
         type="button"
         onClick={() => setStartOpen((v) => !v)}
+        aria-label="Start"
         aria-haspopup="menu"
         aria-expanded={startOpen}
         className={`flex shrink-0 items-center gap-2 rounded px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)] ${
@@ -125,7 +121,6 @@ export function Taskbar() {
         }`}
       >
         <StartGlyph inverted={startOpen} />
-        Start
       </button>
 
       <div className="mx-1 h-6 w-px shrink-0 bg-[var(--os-border)]" />
