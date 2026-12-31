@@ -10,7 +10,14 @@ const NOTIFIED_THIS_SESSION_KEY = "lakshyaos:gallery-notified";
 // per session for a card newer than the visitor's last visit. The database
 // being unreachable must not break the desktop (SRS rule 6), so a failed
 // fetch just leaves the widget hidden rather than showing an error.
-export function GalleryWidget({ onOpen }: { onOpen: () => void }) {
+export function GalleryWidget({
+  onOpen,
+  topClassName = "top-3",
+}: {
+  onOpen: () => void;
+  /** Clears Orchard's top bar, which Panes doesn't have. */
+  topClassName?: string;
+}) {
   const [cards, setCards] = useState<PublicPostcard[]>([]);
   const pushNotification = useNotificationStore((s) => s.push);
 
@@ -67,7 +74,7 @@ export function GalleryWidget({ onOpen }: { onOpen: () => void }) {
       type="button"
       onClick={onOpen}
       aria-label="Open Visitors' Gallery"
-      className="absolute top-3 right-3 z-10 flex gap-1 rounded border border-[var(--os-border)] bg-[var(--os-surface)]/90 p-2 backdrop-blur"
+      className={`absolute right-3 z-10 flex gap-1 rounded border border-[var(--os-border)] bg-[var(--os-surface)]/90 p-2 backdrop-blur ${topClassName}`}
     >
       {cards.map((card) => (
         <PostcardArt

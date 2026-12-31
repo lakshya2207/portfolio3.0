@@ -31,7 +31,7 @@ const HELP_LINES = [
   "resume             open Resume",
   "contact            open Contact",
   "hire               open Contact (full-time / contract work)",
-  "theme <name>       switch theme (panes)",
+  "theme <name>       switch theme (panes, orchard)",
   "clear              clear this screen",
 ];
 
@@ -95,16 +95,13 @@ export function runTerminalCommand(rawInput: string): TerminalResult {
 
     case "theme": {
       const name = args[0]?.toLowerCase();
-      if (name === "panes") {
+      if (name === "panes" || name === "orchard") {
         return {
-          lines: ["Theme is already Panes."],
-          action: { type: "set-theme", theme: "panes" },
+          lines: [`Switching to ${name === "panes" ? "Panes" : "Orchard"}…`],
+          action: { type: "set-theme", theme: name },
         };
       }
-      if (name === "orchard") {
-        return { lines: ["Orchard arrives in a later phase — staying on Panes."] };
-      }
-      return { lines: ["Usage: theme panes (orchard isn't built yet)."] };
+      return { lines: ["Usage: theme <panes|orchard>."] };
     }
 
     default:

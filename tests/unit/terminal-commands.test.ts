@@ -67,10 +67,9 @@ describe("runTerminalCommand", () => {
     expect(result.action).toEqual({ type: "set-theme", theme: "panes" });
   });
 
-  it("theme orchard explains it isn't available yet, no action", () => {
+  it("theme orchard confirms and sets the theme", () => {
     const result = runTerminalCommand("theme orchard");
-    expect(result.action).toBeUndefined();
-    expect(result.lines[0]).toMatch(/later phase/i);
+    expect(result.action).toEqual({ type: "set-theme", theme: "orchard" });
   });
 
   it("theme with an unknown name shows usage, no action", () => {

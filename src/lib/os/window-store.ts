@@ -1,5 +1,7 @@
 import { create } from "zustand";
 import { getApp } from "@/lib/os/registry";
+import { playOpen, playClose } from "@/lib/os/sound";
+import { useSettingsStore } from "@/lib/os/settings-store";
 
 export type WindowMode = "normal" | "min" | "max";
 
@@ -45,12 +47,23 @@ const VIEWPORT_MARGIN = 24;
 
 /** Height reserved for the Panes taskbar; windows never cover it. */
 export const RESERVED_BOTTOM = 48;
+/** Orchard's top bar and floating dock reserve both edges instead. */
+const ORCHARD_RESERVED_TOP = 32;
+const ORCHARD_RESERVED_BOTTOM = 64;
+
+function reservedInsets(): { top: number; bottom: number } {
+  const theme = useSettingsStore.getState().theme;
+  return theme === "orchard"
+    ? { top: ORCHARD_RESERVED_TOP, bottom: ORCHARD_RESERVED_BOTTOM }
+    : { top: 0, bottom: RESERVED_BOTTOM };
+}
 
 function viewportSize() {
   if (typeof window === "undefined") return { width: 1280, height: 800 };
+  const { top, bottom } = reservedInsets();
   return {
     width: window.innerWidth,
-    height: window.innerHeight - RESERVED_BOTTOM,
+    height: window.innerHeight - top - bottom,
   };
 }
 
@@ -59,11 +72,12 @@ function clampPosition(
   y: number,
   w: number,
 ): { x: number; y: number } {
+  const { top } = reservedInsets();
   const { width, height } = viewportSize();
   const minX = -w + VIEWPORT_MARGIN;
-  const minY = 0;
+  const minY = top;
   const maxX = width - VIEWPORT_MARGIN;
-  const maxY = height - VIEWPORT_MARGIN;
+  const maxY = top + height - VIEWPORT_MARGIN;
   return {
     x: Math.min(Math.max(x, minX), Math.max(maxX, minX)),
     y: Math.min(Math.max(y, minY), Math.max(maxY, minY)),
@@ -108,6 +122,7 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
       nextZ: z + 1,
       cascadeCount: state.cascadeCount + 1,
     }));
+    playOpen();
   },
 
   close: (id) => {
@@ -116,6 +131,7 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
       delete rest[id];
       return { windows: rest };
     });
+    playClose();
   },
 
   closeAll: () => {
@@ -145,6 +161,7 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
         windows: { ...state.windows, [id]: { ...win, mode: "min" } },
       };
     });
+    playClose();
   },
 
   toggleMaximise: (id) => {
@@ -168,6 +185,7 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
       }
 
       const { width, height } = viewportSize();
+      const { top } = reservedInsets();
       return {
         windows: {
           ...state.windows,
@@ -176,7 +194,7 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
             mode: "max",
             restoreBounds: { x: win.x, y: win.y, w: win.w, h: win.h },
             x: 0,
-            y: 0,
+            y: top,
             w: width,
             h: height,
           },

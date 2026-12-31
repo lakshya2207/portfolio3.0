@@ -6,7 +6,14 @@ import { useWindowStore } from "@/lib/os/window-store";
 import { useSettingsStore } from "@/lib/os/settings-store";
 import { profile } from "@/content/profile";
 
-export function StartMenu({ onClose }: { onClose: () => void }) {
+export function StartMenu({
+  onClose,
+  anchorClassName = "bottom-12 left-2",
+}: {
+  onClose: () => void;
+  /** Positions the menu against its theme's launcher button. */
+  anchorClassName?: string;
+}) {
   const open = useWindowStore((s) => s.open);
   const closeAll = useWindowStore((s) => s.closeAll);
   const signOut = useSettingsStore((s) => s.signOut);
@@ -26,7 +33,7 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
       ref={menuRef}
       role="menu"
       aria-label="Start menu"
-      className="absolute bottom-12 left-2 flex w-72 flex-col overflow-hidden rounded-lg border border-[var(--os-border)] bg-[var(--os-surface)] shadow-2xl"
+      className={`absolute flex w-72 flex-col overflow-hidden rounded-lg border border-[var(--os-border)] bg-[var(--os-surface)] shadow-2xl ${anchorClassName}`}
     >
       <div className="flex items-center gap-3 border-b border-[var(--os-border)] bg-[var(--os-surface-2)] px-4 py-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- a small,
