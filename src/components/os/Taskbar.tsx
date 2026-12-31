@@ -5,14 +5,14 @@ import { useWindowStore } from "@/lib/os/window-store";
 import { getApp } from "@/lib/os/registry";
 import { StartMenu } from "@/components/os/StartMenu";
 import { useClock } from "@/lib/os/use-clock";
-import { HiSquares2X2 } from "react-icons/hi2";
+import { FaWindows } from "react-icons/fa";
 
-// A generic "app grid" glyph (Heroicons' own icon, used across many
-// products for exactly this), not any specific OS's trademarked logo, per
-// AGENTS.md's "create an original OS identity inspired by them."
+// The actual Windows logo, not an original glyph: an explicit, owner-
+// authorised exception to AGENTS.md rule 7 for this one icon (see that
+// rule's own note on this).
 function StartGlyph({ inverted }: { inverted: boolean }) {
   return (
-    <HiSquares2X2
+    <FaWindows
       aria-hidden="true"
       className={`h-4 w-4 shrink-0 ${inverted ? "text-[var(--os-accent-fg)]" : "text-[var(--os-accent)]"}`}
     />

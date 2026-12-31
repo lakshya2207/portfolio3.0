@@ -59,9 +59,9 @@ export function LockScreen({
         <img
           src={profile.photo}
           alt={profile.name}
-          width={96}
-          height={96}
-          className="h-24 w-24 rounded-full object-cover shadow-lg ring-2 ring-[var(--os-accent)]/40"
+          width={128}
+          height={128}
+          className="h-28 w-28 rounded-full object-cover shadow-lg ring-2 ring-[var(--os-accent)]/40"
         />
         <div className="flex flex-col gap-1">
           <h1 className="text-xl font-semibold text-[var(--os-fg)]">
