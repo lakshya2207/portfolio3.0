@@ -8,7 +8,7 @@ import { AppErrorBoundary } from "@/components/os/ErrorBoundary";
 
 function AppSkeleton() {
   return (
-    <div className="h-full w-full animate-pulse bg-[var(--os-surface-2)] motion-reduce:animate-none" />
+    <div className="h-full w-full animate-pulse bg-[var(--os-surface-2)] reduce-motion:animate-none" />
   );
 }
 
@@ -64,7 +64,11 @@ export function Window({ win, isTop }: { win: WindowState; isTop: boolean }) {
       // one thing react-rnd lets win over its own default (confirmed in its
       // source: user `style` is spread last), so it has to be set here, not
       // just in className.
-      style={{ zIndex: win.z, display: "flex", flexDirection: "column" }}
+      // +100: keeps every window above floating desktop widgets like
+      // GalleryWidget (z-10), even a freshly-opened window at the lowest
+      // win.z, while staying below persistent chrome (Taskbar/TopBar/Dock/
+      // StartMenu, all z-[1000]).
+      style={{ zIndex: 100 + win.z, display: "flex", flexDirection: "column" }}
       className={`os-window-enter overflow-hidden rounded-lg border bg-[var(--os-surface)] ${
         isTop
           ? "border-[var(--os-accent)] shadow-xl"

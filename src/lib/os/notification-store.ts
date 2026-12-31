@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { playNotify } from "@/lib/os/sound";
 
 export interface OsNotification {
   id: string;
@@ -16,13 +17,15 @@ interface NotificationStore {
 
 export const useNotificationStore = create<NotificationStore>((set) => ({
   notifications: [],
-  push: (notification) =>
+  push: (notification) => {
     set((state) => ({
       notifications: [
         ...state.notifications,
         { ...notification, id: crypto.randomUUID() },
       ],
-    })),
+    }));
+    playNotify();
+  },
   dismiss: (id) =>
     set((state) => ({
       notifications: state.notifications.filter((n) => n.id !== id),

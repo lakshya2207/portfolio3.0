@@ -91,7 +91,7 @@ export function LockScreen({
           />
           <button
             type="submit"
-            className="w-full rounded bg-[var(--os-accent)] px-8 py-2.5 text-sm font-medium text-[var(--os-accent-fg)] shadow-md transition-transform hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--os-accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="w-full rounded bg-[var(--os-accent)] px-8 py-2.5 text-sm font-medium text-[var(--os-accent-fg)] shadow-md transition-transform hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--os-accent)] reduce-motion:transition-none reduce-motion:hover:translate-y-0"
           >
             Sign in
           </button>

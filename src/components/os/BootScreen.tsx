@@ -23,7 +23,7 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
         {[0, 1, 2].map((i) => (
           <span
             key={i}
-            className="h-2 w-2 animate-pulse rounded-full bg-[var(--os-fg-muted)] motion-reduce:animate-none"
+            className="h-2 w-2 animate-pulse rounded-full bg-[var(--os-fg-muted)] reduce-motion:animate-none"
             style={{ animationDelay: `${i * 200}ms` }}
           />
         ))}

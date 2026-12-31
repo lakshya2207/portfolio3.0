@@ -5,6 +5,7 @@ import { useWindowStore } from "@/lib/os/window-store";
 import { getApp } from "@/lib/os/registry";
 import { StartMenu } from "@/components/os/StartMenu";
 import { useClock } from "@/lib/os/use-clock";
+import { playClick } from "@/lib/os/sound";
 import { FaWindows } from "react-icons/fa";
 import { HiMagnifyingGlass } from "react-icons/hi2";
 
@@ -60,7 +61,7 @@ function WebSearch() {
   );
 }
 
-function Tray() {
+export function Tray() {
   const now = useClock();
 
   return (
@@ -112,7 +113,10 @@ export function Taskbar() {
       {startOpen && <StartMenu onClose={() => setStartOpen(false)} />}
       <button
         type="button"
-        onClick={() => setStartOpen((v) => !v)}
+        onClick={() => {
+          playClick();
+          setStartOpen((v) => !v);
+        }}
         aria-label="Start"
         aria-haspopup="menu"
         aria-expanded={startOpen}

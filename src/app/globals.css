@@ -2,6 +2,11 @@
 
 /* Class-based dark mode: Settings can override the system preference. */
 @custom-variant dark (&:where(.dark, .dark *));
+/* Class-based reduced motion: Settings' tri-state (system/on/off) needs to
+   both force motion off AND force it on despite the OS preference, which a
+   plain `@media (prefers-reduced-motion: reduce)` can't do from JS — so
+   ThemeSync computes the effective state and toggles this class instead. */
+@custom-variant reduce-motion (&:where(.reduce-motion, .reduce-motion *));
 
 :root {
   --background: #ffffff;
@@ -88,8 +93,41 @@ select:focus {
   animation: os-window-in 140ms ease-out;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .os-window-enter {
-    animation: none;
-  }
+.reduce-motion .os-window-enter {
+  animation: none;
+}
+
+/*
+ * LakshyaOS "Orchard" theme: a top bar + floating dock instead of Panes'
+ * bottom taskbar (SRS 5.3). Same original-identity rule as Panes — warm,
+ * orchard-like tones (terracotta accent, cream/olive surfaces) rather than
+ * a copy of any real OS's look.
+ */
+[data-theme="orchard"] {
+  --os-surface: #fffaf3;
+  --os-surface-2: #fbf0dd;
+  --os-border: #e8d7b8;
+  --os-fg: #3a2e1f;
+  --os-fg-muted: #8a7a5f;
+  --os-selection: #ffe1ad;
+  --os-accent: #c76a3b;
+  --os-accent-fg: #fffaf3;
+  --os-wallpaper: linear-gradient(
+    180deg,
+    #fde3bd 0%,
+    #f6ecd9 55%,
+    #ecefd9 100%
+  );
+}
+
+[data-theme="orchard"].dark {
+  --os-surface: #241b12;
+  --os-surface-2: #2f2416;
+  --os-border: #473621;
+  --os-fg: #f3e8d6;
+  --os-fg-muted: #b7a483;
+  --os-selection: #4a3317;
+  --os-accent: #e08a4f;
+  --os-accent-fg: #221505;
+  --os-wallpaper: linear-gradient(180deg, #1d1510 0%, #241b12 100%);
 }

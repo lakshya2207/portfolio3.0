@@ -7,7 +7,7 @@ import { AppErrorBoundary } from "@/components/os/ErrorBoundary";
 
 function AppSkeleton() {
   return (
-    <div className="h-full w-full animate-pulse bg-[var(--os-surface-2)] motion-reduce:animate-none" />
+    <div className="h-full w-full animate-pulse bg-[var(--os-surface-2)] reduce-motion:animate-none" />
   );
 }
 
