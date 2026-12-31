@@ -1,10 +1,67 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useWindowStore } from "@/lib/os/window-store";
 import { getApp } from "@/lib/os/registry";
 import { StartMenu } from "@/components/os/StartMenu";
 import { useClock } from "@/lib/os/use-clock";
+
+// An original four-pane glyph for the Start button (the OS's own theme is
+// literally named "panes") rather than any real OS's logo, per AGENTS.md's
+// "create an original OS identity inspired by them."
+function StartGlyph({ inverted }: { inverted: boolean }) {
+  const tile = `rounded-[2px] ${inverted ? "bg-[var(--os-accent-fg)]" : "bg-[var(--os-accent)]"}`;
+  return (
+    <span
+      aria-hidden="true"
+      className="grid h-3.5 w-3.5 shrink-0 grid-cols-2 grid-rows-2 gap-0.5"
+    >
+      <span className={tile} />
+      <span className={tile} />
+      <span className={tile} />
+      <span className={tile} />
+    </span>
+  );
+}
+
+function WebSearch() {
+  const [query, setQuery] = useState("");
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    const q = query.trim();
+    if (q.length === 0) return;
+    // A link out, not an embed: Google blocks framing its own results pages,
+    // and the SRS forbids building a proxy around that (see browser/index.tsx).
+    window.open(
+      `https://www.google.com/search?q=${encodeURIComponent(q)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+    setQuery("");
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="flex shrink-0 items-center">
+      <label htmlFor="taskbar-search" className="sr-only">
+        Search the web
+      </label>
+      <div className="flex h-8 w-44 items-center gap-1.5 rounded border border-[var(--os-border)] bg-[var(--os-surface-2)] px-2.5">
+        <span aria-hidden="true" className="text-xs text-[var(--os-fg-muted)]">
+          &#128269;
+        </span>
+        <input
+          id="taskbar-search"
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search the web"
+          className="w-full min-w-0 bg-transparent text-xs text-[var(--os-fg)] placeholder:text-[var(--os-fg-muted)] focus:outline-none"
+        />
+      </div>
+    </form>
+  );
+}
 
 function Tray() {
   const now = useClock();
@@ -67,18 +124,13 @@ export function Taskbar() {
             : "text-[var(--os-fg)] hover:bg-[var(--os-surface-2)]"
         }`}
       >
-        <span
-          aria-hidden="true"
-          className={`flex h-5 w-5 items-center justify-center rounded text-xs font-bold ${
-            startOpen
-              ? "bg-[var(--os-accent-fg)] text-[var(--os-accent)]"
-              : "bg-[var(--os-accent)] text-[var(--os-accent-fg)]"
-          }`}
-        >
-          L
-        </span>
+        <StartGlyph inverted={startOpen} />
         Start
       </button>
+
+      <div className="mx-1 h-6 w-px shrink-0 bg-[var(--os-border)]" />
+
+      <WebSearch />
 
       <div className="mx-1 h-6 w-px shrink-0 bg-[var(--os-border)]" />
 
