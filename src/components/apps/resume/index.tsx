@@ -9,14 +9,6 @@ export default function ResumeApp() {
         >
           Download PDF
         </a>
-        <a
-          href="/resume"
-          target="_blank"
-          rel="noreferrer"
-          className="rounded-md bg-[var(--os-surface-2)] px-3 py-1.5 text-xs font-medium text-[var(--os-fg)] hover:bg-[var(--os-accent)] hover:text-[var(--os-accent-fg)]"
-        >
-          Open plain version
-        </a>
       </div>
       <iframe
         src="/resume.pdf"

@@ -102,7 +102,7 @@ export function PostcardComposer({ onDone }: { onDone: () => void }) {
       <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
         <p className="text-lg font-medium text-[var(--os-fg)]">Sent!</p>
         <p className="text-sm text-[var(--os-fg-muted)]">
-          Your postcard, name, message and link will be public once approved.
+          Your postcard, name, message and link are public right away.
         </p>
         <button
           type="button"
@@ -197,7 +197,8 @@ export function PostcardComposer({ onDone }: { onDone: () => void }) {
             className="absolute -left-[9999px] h-0 w-0 opacity-0"
           />
           <p className="text-xs text-[var(--os-fg-muted)]">
-            Your drawing, name, message and link will be public once approved.
+            Your drawing, name, message and link will be public right away —
+            no review queue.
           </p>
           <div className="mt-auto flex justify-between">
             <button

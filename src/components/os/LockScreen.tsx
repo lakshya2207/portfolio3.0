@@ -40,7 +40,7 @@ export function LockScreen({
   }
 
   return (
-    <main className="relative flex h-dvh w-dvw flex-col items-center justify-center gap-8 overflow-hidden bg-[image:var(--os-wallpaper)] px-6 text-center">
+    <main className="relative flex h-dvh w-dvw flex-col items-center justify-center gap-8 overflow-hidden bg-[image:var(--os-wallpaper)] bg-cover bg-center bg-no-repeat px-6 text-center">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -86,7 +86,7 @@ export function LockScreen({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Enter your name to continue"
-            autoComplete="off"
+            autoComplete="name"
             className="w-full rounded border border-[var(--os-border)] bg-[var(--os-surface)] px-4 py-2.5 text-sm text-[var(--os-fg)] placeholder:text-[var(--os-fg-muted)]"
           />
           <button

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useWindowStore } from "@/lib/os/window-store";
 import { useSettingsStore } from "@/lib/os/settings-store";
 import {
@@ -23,7 +23,6 @@ export function OsRoot({ deepLinkAppId }: { deepLinkAppId?: string }) {
   const open = useWindowStore((s) => s.open);
   const topWindowId = useWindowStore((s) => s.topWindowId());
   const isMobile = useMediaQuery(MOBILE_BREAKPOINT_QUERY);
-  const router = useRouter();
   const pathname = usePathname();
 
   // A deep link skips boot and the lock screen entirely (SRS 5.1). Both
@@ -60,7 +59,17 @@ export function OsRoot({ deepLinkAppId }: { deepLinkAppId?: string }) {
 
   function unlock(visitorName?: string) {
     setSignedIn(true);
-    if (visitorName) setVisitorName(visitorName);
+    if (visitorName) {
+      setVisitorName(visitorName);
+      // Best-effort only: the owner wants to know who's stopped by, but
+      // signing in never depends on this succeeding (same rule as the lock
+      // screen's own "no network call to enter" comment).
+      fetch("/api/visitors", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: visitorName }),
+      }).catch(() => {});
+    }
     setPhase("desktop");
   }
 
@@ -73,12 +82,19 @@ export function OsRoot({ deepLinkAppId }: { deepLinkAppId?: string }) {
     }
   }, [phase, hasSignedIn]);
 
-  // WM-7: the focused app's URL is kept in sync; replace avoids history spam.
+  // WM-7: the focused app's URL is kept in sync, cosmetically only (so the
+  // address bar is bookmarkable/shareable). This deliberately bypasses
+  // next/navigation's router: `/` and `/app/[id]` are two different page.tsx
+  // files, so router.replace() between them unmounts and remounts this whole
+  // client tree (every open window, mid-interaction state, CSS entrance
+  // animations) — visible to a visitor as the desktop "refreshing" whenever
+  // the last window closes. The raw History API changes the URL with zero
+  // React re-render, which is all this sync ever needed to do.
   useEffect(() => {
     if (phase !== "desktop") return;
     const next = topWindowId ? `/app/${topWindowId}` : "/";
-    if (next !== pathname) router.replace(next, { scroll: false });
-  }, [phase, topWindowId, pathname, router]);
+    if (next !== pathname) window.history.replaceState(null, "", next);
+  }, [phase, topWindowId, pathname]);
 
   if (phase === "boot") return <BootScreen onDone={finishBoot} />;
   if (phase === "lock") return <LockScreen onUnlock={unlock} />;

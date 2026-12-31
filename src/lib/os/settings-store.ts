@@ -11,8 +11,10 @@ export type ReducedMotionSetting = "system" | "on" | "off";
 interface SettingsStore {
   /** Whether this browser has been through the lock screen before. */
   hasSignedIn: boolean;
-  /** What the visitor typed on the lock screen, if anything. Local-only
-   * personalisation (e.g. the Welcome app's greeting); never sent anywhere. */
+  /** What the visitor typed on the lock screen, if anything. Drives local
+   * personalisation (e.g. the Welcome app's greeting) and, best-effort, is
+   * also posted once to POST /api/visitors by OsRoot's unlock() so the owner
+   * can see who's stopped by — never a requirement of signing in itself. */
   visitorName: string | null;
   theme: ThemeName;
   colorScheme: ColorScheme;

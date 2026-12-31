@@ -46,7 +46,7 @@ body {
   --os-selection: #e5e7ff;
   --os-accent: #3b4de0;
   --os-accent-fg: #ffffff;
-  --os-wallpaper: linear-gradient(180deg, #eef0ff 0%, #f7f8fc 100%);
+  --os-wallpaper: url("/images/wallpaper-panes.jpg");
 }
 
 [data-theme="panes"].dark {
@@ -58,7 +58,15 @@ body {
   --os-selection: #2a2f66;
   --os-accent: #7b8aff;
   --os-accent-fg: #101018;
-  --os-wallpaper: linear-gradient(180deg, #111115 0%, #19191f 100%);
+  /* Same photo, darkened with an overlay gradient rather than swapped for a
+     flat colour, so Panes' frosted-glass surfaces (backdrop-blur) still have
+     something with depth to blur in dark mode too. */
+  --os-wallpaper: linear-gradient(
+      0deg,
+      rgba(8, 8, 16, 0.7),
+      rgba(8, 8, 16, 0.7)
+    ),
+    url("/images/wallpaper-panes.jpg");
 }
 
 /* Unlike a button, a browser shows a text input's default focus outline on

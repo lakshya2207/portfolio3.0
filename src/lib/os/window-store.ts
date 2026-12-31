@@ -38,7 +38,7 @@ interface WindowStore {
 
 const CASCADE_STEP = 32;
 const CASCADE_WRAP = 8;
-const CASCADE_START_Y = 72;
+const CASCADE_START_Y = 36;
 // Clear of the desktop's two-icon-column vertical rail (Desktop.tsx), so a
 // freshly opened window never spawns on top of the icons a visitor would
 // want to click next.

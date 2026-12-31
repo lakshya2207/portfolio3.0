@@ -56,6 +56,16 @@ export async function featurePostcard(id: string) {
   revalidatePath("/admin");
 }
 
+export async function unfeaturePostcard(id: string) {
+  await assertAdmin();
+  await withDb((db) =>
+    db
+      .collection("postcards")
+      .updateOne({ _id: new ObjectId(id) }, { $set: { featured: false } }),
+  );
+  revalidatePath("/admin");
+}
+
 export async function deletePostcard(id: string) {
   await assertAdmin();
   await withDb((db) =>

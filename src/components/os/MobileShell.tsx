@@ -26,7 +26,7 @@ export function MobileShell() {
 
   if (current && currentApp && LazyApp) {
     return (
-      <main className="flex h-dvh w-dvw flex-col bg-[image:var(--os-wallpaper)]">
+      <main className="flex h-dvh w-dvw flex-col bg-[image:var(--os-wallpaper)] bg-cover bg-center bg-no-repeat">
         <div className="flex h-12 shrink-0 items-center gap-1 border-b border-[var(--os-border)] bg-[var(--os-surface)] px-1">
           <button
             type="button"
@@ -52,7 +52,7 @@ export function MobileShell() {
   }
 
   return (
-    <main className="flex h-dvh w-dvw flex-col bg-[image:var(--os-wallpaper)]">
+    <main className="flex h-dvh w-dvw flex-col bg-[image:var(--os-wallpaper)] bg-cover bg-center bg-no-repeat">
       <div className="grid flex-1 grid-cols-4 content-start gap-3 overflow-y-auto p-4">
         {apps.map((app) => (
           <button

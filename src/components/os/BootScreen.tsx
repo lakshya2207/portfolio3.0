@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
 const BOOT_DURATION_MS = 1500;
 
@@ -18,16 +19,11 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
   }, [onDone]);
 
   return (
-    <div className="flex h-dvh w-dvw items-center justify-center bg-[image:var(--os-wallpaper)]">
-      <div className="flex gap-1.5" aria-hidden="true">
-        {[0, 1, 2].map((i) => (
-          <span
-            key={i}
-            className="h-2 w-2 animate-pulse rounded-full bg-[var(--os-fg-muted)] reduce-motion:animate-none"
-            style={{ animationDelay: `${i * 200}ms` }}
-          />
-        ))}
-      </div>
+    <div className="flex h-dvh w-dvw items-center justify-center bg-[image:var(--os-wallpaper)] bg-cover bg-center bg-no-repeat">
+      <AiOutlineLoading3Quarters
+        aria-hidden="true"
+        className="h-8 w-8 animate-spin text-[var(--os-fg-muted)] reduce-motion:animate-none"
+      />
     </div>
   );
 }

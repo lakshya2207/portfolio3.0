@@ -17,8 +17,8 @@ export async function notifyOwnerOfNewPostcard(
   await resend.emails.send({
     from: FROM_ADDRESS,
     to: ownerEmail,
-    subject: "New postcard waiting for review",
-    text: `A new postcard was submitted to the Visitors' Gallery.\n\nReview it: ${adminUrl}`,
+    subject: "New postcard in the Visitors' Gallery",
+    text: `A new postcard just went live in the Visitors' Gallery — no review needed, but you can delete it any time.\n\nSee it: ${adminUrl}`,
   });
 }
 

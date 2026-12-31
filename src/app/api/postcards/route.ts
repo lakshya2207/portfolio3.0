@@ -86,7 +86,11 @@ export async function POST(request: Request) {
       message: data.message,
       link: data.link || undefined,
       drawing: data.drawing,
-      status: "pending",
+      // Turnstile having passed is the only gate: the owner would rather see
+      // it live immediately and delete it later than sit behind a review
+      // queue. "approved" still lets /admin's existing moderation tools
+      // (feature/delete) work unchanged on anything already in that status.
+      status: "approved",
       featured: false,
       ipHash,
       createdAt: new Date(),
@@ -94,7 +98,8 @@ export async function POST(request: Request) {
   );
 
   // The public site must keep working when email is down (AGENTS.md rule 6);
-  // the postcard is already saved, so a failed notification isn't fatal here.
+  // the postcard is already saved and public, so a failed notification isn't
+  // fatal here — it's just how the owner finds out a new one landed.
   try {
     await notifyOwnerOfNewPostcard(`${new URL(request.url).origin}/admin`);
   } catch {

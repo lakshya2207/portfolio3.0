@@ -12,7 +12,10 @@ export function Notifications() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-2 top-2 z-[9999] flex flex-col items-stretch gap-2 sm:inset-x-auto sm:top-3 sm:right-3 sm:items-end"
+      // Mobile keeps these up top, clear of thumbs and the home indicator;
+      // desktop drops them to the bottom-right, like a real OS's toasts
+      // (top-right reads as a browser notification instead).
+      className="pointer-events-none fixed inset-x-2 top-2 z-[9999] flex flex-col items-stretch gap-2 sm:inset-x-auto sm:top-auto sm:right-3 sm:bottom-3 sm:items-end sm:flex-col-reverse"
       role="region"
       aria-label="Notifications"
     >
