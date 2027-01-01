@@ -62,7 +62,7 @@ export const useSettingsStore = create<SettingsStore>()(
       hasSignedIn: false,
       visitorName: null,
       theme: "panes",
-      colorScheme: "system",
+      colorScheme: "dark",
       sound: false,
       reducedMotion: "system",
 
