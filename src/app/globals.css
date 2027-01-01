@@ -49,7 +49,7 @@ body {
   /* Boot/lock screens (pre-sign-in) and the desktop/mobile home (post-sign-in)
      use different wallpapers, so each gets its own variable. */
   --os-wallpaper-lock: url("/images/wallpaper-panes.jpg");
-  --os-wallpaper-home: url("/images/wallpaper-ascii.jpg");
+  --os-wallpaper-home: url("/images/wallpaper-home.jpg");
 }
 
 [data-theme="panes"].dark {
@@ -64,10 +64,12 @@ body {
   --os-wallpaper-lock:
     linear-gradient(0deg, rgba(8, 8, 16, 0.7), rgba(8, 8, 16, 0.7)),
     url("/images/wallpaper-panes.jpg");
-  /* The ASCII photo is already near-black, so a lighter overlay than the
+  /* This photo is already dark and moody, so a lighter overlay than the
      lock wallpaper's is enough to keep it readable behind Panes' frosted
      -glass surfaces. */
-  --os-wallpaper-home: url("/images/wallpaper-ascii.jpg");
+  --os-wallpaper-home:
+    linear-gradient(0deg, rgba(8, 8, 16, 0.35), rgba(8, 8, 16, 0.35)),
+    url("/images/wallpaper-home.jpg");
 }
 
 /* Unlike a button, a browser shows a text input's default focus outline on

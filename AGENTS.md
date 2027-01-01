@@ -10,7 +10,7 @@ Full spec: `portfolio-os-srs.md`. Read it fully before starting work.
 4. Never invent facts about the owner (jobs, dates, metrics, testimonials). Use clearly marked `TODO_OWNER` placeholders.
 5. Never commit secrets. Keep `.env.example` current with names only.
 6. **The public portfolio must work when the database, email and every third-party embed are down.**
-7. Do not use Microsoft or Apple logos, wallpapers, icons or system sounds. Create an original OS identity inspired by them.
+7. Do not use Microsoft or Apple logos, wallpapers, icons or system sounds. Create an original OS identity inspired by them. Only do so if the user say so.
    - Exception, owner-authorised 2026-12-31: the taskbar Start button uses the actual Windows logo (`FaWindows` from `react-icons/fa`, in `src/components/os/Taskbar.tsx`). Everything else stays original.
 8. Check official docs for the installed version before using an API. Do not rely on memory for Next.js, Tailwind, Better Auth or OpenNext.
 9. Every phase ends with `typecheck`, `lint`, `test` and `build` passing.
