@@ -64,7 +64,7 @@ export function MobileShell() {
             <span className="text-2xl" aria-hidden="true">
               {app.icon}
             </span>
-            <span className="line-clamp-2 text-[11px] text-[var(--os-fg)]">
+            <span className="line-clamp-2 text-[11px] text-white [text-shadow:0_1px_2px_rgb(0_0_0_/_0.35)]">
               {app.title}
             </span>
           </button>
