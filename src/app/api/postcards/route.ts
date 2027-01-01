@@ -2,6 +2,7 @@ import { withDb } from "@/lib/db/mongo";
 import { notifyOwnerOfNewPostcard } from "@/lib/email";
 import { getClientIp, hashIp, isRateLimited } from "@/lib/rate-limit";
 import {
+  DEFAULT_POSTCARD_ACCENT,
   postcardSubmissionSchema,
   type Postcard,
 } from "@/lib/schemas/postcard";
@@ -32,6 +33,9 @@ export async function GET(request: Request) {
     name: doc.name,
     message: doc.message,
     link: doc.link,
+    // Postcards written before this field existed still resolve to a real
+    // palette color — never "none".
+    accentColor: doc.accentColor ?? DEFAULT_POSTCARD_ACCENT,
     drawing: doc.drawing,
     featured: doc.featured,
     createdAt: new Date(doc.createdAt).toISOString(),
@@ -85,6 +89,7 @@ export async function POST(request: Request) {
       name: data.name,
       message: data.message,
       link: data.link || undefined,
+      accentColor: data.accentColor,
       drawing: data.drawing,
       // Turnstile having passed is the only gate: the owner would rather see
       // it live immediately and delete it later than sit behind a review

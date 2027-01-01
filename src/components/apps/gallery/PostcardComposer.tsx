@@ -5,6 +5,8 @@ import type { Drawing } from "@/lib/schemas/postcard";
 import {
   DRAWING_HEIGHT,
   DRAWING_WIDTH,
+  POSTCARD_ACCENT_IDS,
+  POSTCARD_ACCENTS,
   postcardSubmissionSchema,
 } from "@/lib/schemas/postcard";
 import { Canvas } from "./Canvas";
@@ -54,6 +56,7 @@ export function PostcardComposer({ onDone }: { onDone: () => void }) {
       name: draft.name,
       message: draft.message,
       link: draft.link,
+      accentColor: draft.accentColor,
       drawing,
       honeypot,
       turnstileToken,
@@ -186,6 +189,33 @@ export function PostcardComposer({ onDone }: { onDone: () => void }) {
               className="rounded-md border border-[var(--os-border)] bg-[var(--os-surface)] px-3 py-2 text-[var(--os-fg)]"
             />
           </label>
+          <fieldset className="flex flex-col gap-1.5 text-sm">
+            <legend>Card color</legend>
+            <div className="flex flex-wrap gap-2">
+              {POSTCARD_ACCENT_IDS.map((id) => {
+                const accent = POSTCARD_ACCENTS[id];
+                const selected = draft.accentColor === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={selected}
+                    aria-label={accent.label}
+                    title={accent.label}
+                    onClick={() =>
+                      setDraft((d) => ({ ...d, accentColor: id }))
+                    }
+                    style={{ backgroundColor: accent.bg }}
+                    className={`h-8 w-8 rounded-full ring-2 ring-offset-2 ring-offset-[var(--os-surface)] ${
+                      selected
+                        ? "ring-[var(--os-accent)]"
+                        : "ring-transparent"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </fieldset>
           {/* Honeypot: hidden from real visitors with CSS, not `display:none`/`hidden`,
               since some bots skip hidden fields but not off-screen ones. */}
           <input
@@ -230,7 +260,13 @@ export function PostcardComposer({ onDone }: { onDone: () => void }) {
             id="postcard-preview-svg"
             className="max-h-48 w-full rounded-md border border-[var(--os-border)]"
           />
-          <div className="rounded-md border border-[var(--os-border)] bg-[var(--os-surface)] p-3 text-sm text-[var(--os-fg)]">
+          <div
+            style={{
+              backgroundColor: POSTCARD_ACCENTS[draft.accentColor].bg,
+              color: POSTCARD_ACCENTS[draft.accentColor].fg,
+            }}
+            className="rounded-md border border-[var(--os-border)] p-3 text-sm"
+          >
             <p className="font-medium">{draft.name}</p>
             <p>{draft.message}</p>
             {draft.link && (

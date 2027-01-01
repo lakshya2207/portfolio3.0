@@ -12,6 +12,33 @@ export const MAX_PAYLOAD_BYTES = 200 * 1024;
 export const STICKER_IDS = ["star", "heart", "smiley", "sparkle"] as const;
 export type StickerId = (typeof STICKER_IDS)[number];
 
+// A fixed soft-pastel palette (not a free color picker) so every postcard's
+// text side stays legible and on-brand. Required, not optional: a postcard
+// always has one of these, the first one by default.
+export const POSTCARD_ACCENT_IDS = [
+  "peach",
+  "mint",
+  "sky",
+  "lavender",
+  "butter",
+  "blush",
+] as const;
+export type PostcardAccentId = (typeof POSTCARD_ACCENT_IDS)[number];
+
+export const POSTCARD_ACCENTS: Record<
+  PostcardAccentId,
+  { label: string; bg: string; fg: string }
+> = {
+  peach: { label: "Peach", bg: "#fce4d6", fg: "#5c3a26" },
+  mint: { label: "Mint", bg: "#d9f2e6", fg: "#215a44" },
+  sky: { label: "Sky", bg: "#d9eaf7", fg: "#1f4e6e" },
+  lavender: { label: "Lavender", bg: "#e6dff7", fg: "#4a3a70" },
+  butter: { label: "Butter", bg: "#fbf3d9", fg: "#6b5a1e" },
+  blush: { label: "Blush", bg: "#f7d9e8", fg: "#6e2f4d" },
+};
+
+export const DEFAULT_POSTCARD_ACCENT: PostcardAccentId = "peach";
+
 const hexColor = z
   .string()
   .regex(/^#[0-9a-fA-F]{6}$/, "Must be a #RRGGBB color");
@@ -76,6 +103,7 @@ export const postcardSubmissionSchema = z.object({
   name: z.string().trim().min(1).max(40),
   message: z.string().trim().min(1).max(240),
   link: z.union([httpsUrl, z.literal("")]).optional(),
+  accentColor: z.enum(POSTCARD_ACCENT_IDS),
   drawing: drawingSchema,
   // Anti-spam: a real visitor never fills this in; a bot usually does.
   // Checked by the submit handler, not treated as a validation error here,
@@ -94,6 +122,7 @@ export interface Postcard {
   name: string;
   message: string;
   link?: string;
+  accentColor: PostcardAccentId;
   drawing: Drawing;
   status: PostcardStatus;
   featured: boolean;

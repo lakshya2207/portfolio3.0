@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_POSTCARD_ACCENT,
   DRAWING_HEIGHT,
   DRAWING_WIDTH,
   MAX_ELEMENTS,
@@ -26,6 +27,7 @@ function validSubmission(overrides: Partial<Record<string, unknown>> = {}) {
   return {
     name: "Visitor",
     message: "Hello from the gallery!",
+    accentColor: DEFAULT_POSTCARD_ACCENT,
     drawing: validDrawing(),
     turnstileToken: "test-token",
     ...overrides,
@@ -55,6 +57,20 @@ describe("postcardSubmissionSchema", () => {
   it("rejects a message over 240 characters", () => {
     const result = postcardSubmissionSchema.safeParse(
       validSubmission({ message: "x".repeat(241) }),
+    );
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects a missing accent color", () => {
+    const submission: Record<string, unknown> = validSubmission();
+    delete submission.accentColor;
+    const result = postcardSubmissionSchema.safeParse(submission);
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects an accent color outside the fixed palette", () => {
+    const result = postcardSubmissionSchema.safeParse(
+      validSubmission({ accentColor: "neon-green" }),
     );
     expect(result.success).toBe(false);
   });

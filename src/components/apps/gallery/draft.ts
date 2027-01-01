@@ -1,4 +1,9 @@
 import type { Element as PostcardElement } from "@/lib/schemas/postcard";
+import {
+  DEFAULT_POSTCARD_ACCENT,
+  POSTCARD_ACCENT_IDS,
+  type PostcardAccentId,
+} from "@/lib/schemas/postcard";
 
 export const POSTCARD_DRAFT_KEY = "gallery-postcard-draft";
 
@@ -7,10 +12,24 @@ export interface PostcardDraft {
   name: string;
   message: string;
   link: string;
+  accentColor: PostcardAccentId;
 }
 
 export function emptyPostcardDraft(): PostcardDraft {
-  return { elements: [], name: "", message: "", link: "" };
+  return {
+    elements: [],
+    name: "",
+    message: "",
+    link: "",
+    accentColor: DEFAULT_POSTCARD_ACCENT,
+  };
+}
+
+function isAccentId(value: unknown): value is PostcardAccentId {
+  return (
+    typeof value === "string" &&
+    (POSTCARD_ACCENT_IDS as readonly string[]).includes(value)
+  );
 }
 
 export function loadPostcardDraft(): PostcardDraft {
@@ -28,6 +47,11 @@ export function loadPostcardDraft(): PostcardDraft {
       name: typeof parsed.name === "string" ? parsed.name : "",
       message: typeof parsed.message === "string" ? parsed.message : "",
       link: typeof parsed.link === "string" ? parsed.link : "",
+      // A draft saved before this field existed, or a tampered one, still
+      // always resolves to a real palette color — never "none".
+      accentColor: isAccentId(parsed.accentColor)
+        ? parsed.accentColor
+        : DEFAULT_POSTCARD_ACCENT,
     };
   } catch {
     return emptyPostcardDraft();
