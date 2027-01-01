@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
 import { profile } from "@/content/profile";
 import { useClock } from "@/lib/os/use-clock";
 
@@ -91,19 +90,21 @@ export function LockScreen({
           />
           <button
             type="submit"
-            className="w-full rounded bg-[var(--os-accent)] px-8 py-2.5 text-sm font-medium text-[var(--os-accent-fg)] shadow-md transition-transform hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--os-accent)] reduce-motion:transition-none reduce-motion:hover:translate-y-0"
+            className="reduce-motion:transition-none reduce-motion:hover:translate-y-0 w-full rounded bg-[var(--os-accent)] px-8 py-2.5 text-sm font-medium text-[var(--os-accent-fg)] shadow-md transition-transform hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--os-accent)]"
           >
             Sign in
           </button>
         </form>
       </div>
 
-      <Link
-        href="/resume"
+      <a
+        href="/resume.pdf"
+        target="_blank"
+        rel="noreferrer"
         className="relative z-10 text-xs text-[var(--os-fg-muted)] underline underline-offset-4 hover:text-[var(--os-fg)]"
       >
-        Just show me the resume
-      </Link>
+        Just show me the resume ↗
+      </a>
     </main>
   );
 }
