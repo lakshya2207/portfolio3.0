@@ -61,6 +61,12 @@ function WebSearch() {
   );
 }
 
+function formatDdMmYyyy(date: Date): string {
+  const dd = String(date.getDate()).padStart(2, "0");
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  return `${dd} ${mm} ${date.getFullYear()}`;
+}
+
 export function Tray() {
   const now = useClock();
 
@@ -69,8 +75,8 @@ export function Tray() {
       <span className="text-xs font-medium tabular-nums">
         {now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
       </span>
-      <span className="text-[10px] text-[var(--os-fg-muted)]">
-        {now.toLocaleDateString([], { month: "numeric", day: "numeric" })}
+      <span className="text-[10px] text-[var(--os-fg-muted)] tabular-nums">
+        {formatDdMmYyyy(now)}
       </span>
     </div>
   );
