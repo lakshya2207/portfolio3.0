@@ -16,6 +16,12 @@ import {
   unfeaturePostcard,
 } from "./actions";
 
+function formatDdMmYyyy(date: Date): string {
+  const dd = String(date.getDate()).padStart(2, "0");
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  return `${dd} ${mm} ${date.getFullYear()}`;
+}
+
 export const metadata: Metadata = {
   title: "Admin",
   robots: { index: false, follow: false },
@@ -268,7 +274,7 @@ export default async function AdminPage() {
               >
                 <span className="font-medium">{visitor.name}</span>
                 <span className="text-xs text-[var(--os-fg-muted)]">
-                  {new Date(visitor.createdAt).toLocaleString()}
+                  {formatDdMmYyyy(new Date(visitor.createdAt))}
                 </span>
               </li>
             ))}

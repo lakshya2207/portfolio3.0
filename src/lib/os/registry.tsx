@@ -6,7 +6,6 @@ import {
   FaEnvelopeOpenText,
   FaFileAlt,
   FaFilm,
-  FaFolder,
   FaGlobe,
   FaHandshake,
   FaLaptopCode,
@@ -170,7 +169,9 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "files",
     title: "Files",
-    icon: <FaFolder aria-hidden="true" />,
+    // Kept as an emoji at the owner's request (2027-01-01) — every other
+    // app icon is a react-icon, this one alone stays the folder emoji.
+    icon: "📁",
     component: () => import("@/components/apps/files"),
     defaultSize: { width: 560, height: 440 },
     minSize: { width: 360, height: 320 },

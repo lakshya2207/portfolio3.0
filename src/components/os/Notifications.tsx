@@ -64,7 +64,7 @@ export function Notifications() {
                 e.stopPropagation();
                 dismiss(n.id);
               }}
-              className="shrink-0 text-xs text-[var(--os-fg-muted)] hover:text-[var(--os-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
+              className="shrink-0 text-xl leading-none text-[var(--os-fg-muted)] hover:text-[var(--os-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
             >
               &times;
             </button>

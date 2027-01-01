@@ -46,7 +46,7 @@ body {
   --os-selection: #e5e7ff;
   --os-accent: #3b4de0;
   --os-accent-fg: #ffffff;
-  --os-wallpaper: url("/images/wallpaper-panes.jpg");
+  --os-wallpaper: url("/images/wallpaper-ascii.jpg");
 }
 
 [data-theme="panes"].dark {
@@ -58,15 +58,14 @@ body {
   --os-selection: #2a2f66;
   --os-accent: #7b8aff;
   --os-accent-fg: #101018;
-  /* Same photo, darkened with an overlay gradient rather than swapped for a
-     flat colour, so Panes' frosted-glass surfaces (backdrop-blur) still have
-     something with depth to blur in dark mode too. */
+  /* The photo is already near-black, so a lighter overlay than before is
+     enough to keep it readable behind Panes' frosted-glass surfaces. */
   --os-wallpaper: linear-gradient(
       0deg,
-      rgba(8, 8, 16, 0.7),
-      rgba(8, 8, 16, 0.7)
+      rgba(8, 8, 16, 0.35),
+      rgba(8, 8, 16, 0.35)
     ),
-    url("/images/wallpaper-panes.jpg");
+    url("/images/wallpaper-ascii.jpg");
 }
 
 /* Unlike a button, a browser shows a text input's default focus outline on
