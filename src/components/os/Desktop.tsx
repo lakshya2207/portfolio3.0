@@ -61,7 +61,7 @@ export function Desktop() {
       {/* Windows-style icon grid: fills top-to-bottom first, then wraps into
           a new column, instead of left-to-right rows. */}
       <div
-        className={`grid grid-flow-col grid-rows-[repeat(auto-fill,6.5rem)] content-start justify-start gap-1 p-3 ${
+        className={`grid grid-flow-col grid-rows-[repeat(auto-fill,6rem)] content-start justify-start gap-1 p-3 ${
           isOrchard ? "h-[calc(100dvh-5.5rem)] pt-8" : "h-[calc(100dvh-48px)]"
         }`}
       >
