@@ -40,7 +40,7 @@ export function LockScreen({
   }
 
   return (
-    <main className="relative flex h-dvh w-dvw flex-col items-center justify-center gap-8 overflow-hidden bg-[image:var(--os-wallpaper)] bg-cover bg-center bg-no-repeat px-6 text-center">
+    <main className="relative flex h-dvh w-dvw flex-col items-center justify-center gap-8 overflow-hidden bg-[image:var(--os-wallpaper-lock)] bg-cover bg-center bg-no-repeat px-6 text-center">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"

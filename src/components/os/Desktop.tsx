@@ -57,7 +57,7 @@ export function Desktop() {
   }, [cycleFocus]);
 
   return (
-    <main className="relative h-dvh w-dvw overflow-hidden bg-[image:var(--os-wallpaper)] bg-cover bg-center bg-no-repeat">
+    <main className="relative h-dvh w-dvw overflow-hidden bg-[image:var(--os-wallpaper-home)] bg-cover bg-center bg-no-repeat">
       {/* Windows-style icon grid: fills top-to-bottom first, then wraps into
           a new column, instead of left-to-right rows. */}
       <div

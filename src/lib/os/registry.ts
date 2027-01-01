@@ -1,21 +1,4 @@
-import { lazy, type ComponentType, type LazyExoticComponent, type ReactNode } from "react";
-import {
-  FaCode,
-  FaCog,
-  FaEnvelope,
-  FaEnvelopeOpenText,
-  FaFileAlt,
-  FaFilm,
-  FaGlobe,
-  FaHandshake,
-  FaLaptopCode,
-  FaMusic,
-  FaPalette,
-  FaPenNib,
-  FaRegUser,
-  FaTerminal,
-} from "react-icons/fa";
-import { HiOutlineHandRaised } from "react-icons/hi2";
+import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 
 export interface AppProps {
   windowId: string;
@@ -24,7 +7,7 @@ export interface AppProps {
 export interface AppDefinition {
   id: string; // also the URL slug
   title: string;
-  icon: ReactNode;
+  icon: string;
   component: () => Promise<{ default: ComponentType<AppProps> }>;
   defaultSize: { width: number; height: number };
   minSize: { width: number; height: number };
@@ -37,7 +20,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "welcome",
     title: "Welcome",
-    icon: <HiOutlineHandRaised aria-hidden="true" />,
+    icon: "👋",
     component: () => import("@/components/apps/welcome"),
     defaultSize: { width: 420, height: 320 },
     minSize: { width: 320, height: 240 },
@@ -47,7 +30,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "about",
     title: "About",
-    icon: <FaRegUser aria-hidden="true" />,
+    icon: "🙂",
     component: () => import("@/components/apps/about"),
     defaultSize: { width: 560, height: 480 },
     minSize: { width: 320, height: 320 },
@@ -56,7 +39,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "projects",
     title: "Projects",
-    icon: <FaLaptopCode aria-hidden="true" />,
+    icon: "🗂️",
     component: () => import("@/components/apps/projects"),
     defaultSize: { width: 720, height: 540 },
     minSize: { width: 400, height: 320 },
@@ -65,7 +48,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "resume",
     title: "Resume",
-    icon: <FaFileAlt aria-hidden="true" />,
+    icon: "📄",
     component: () => import("@/components/apps/resume"),
     defaultSize: { width: 640, height: 600 },
     minSize: { width: 360, height: 400 },
@@ -74,7 +57,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "code",
     title: "Code",
-    icon: <FaCode aria-hidden="true" />,
+    icon: "💻",
     component: () => import("@/components/apps/code"),
     defaultSize: { width: 720, height: 540 },
     minSize: { width: 400, height: 320 },
@@ -83,7 +66,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "contact",
     title: "Contact",
-    icon: <FaEnvelope aria-hidden="true" />,
+    icon: "✉️",
     component: () => import("@/components/apps/contact"),
     defaultSize: { width: 480, height: 440 },
     minSize: { width: 320, height: 320 },
@@ -94,7 +77,7 @@ export const APP_REGISTRY: AppDefinition[] = [
     // a single Spotify-embed app, ahead of the rest of that phase.
     id: "music",
     title: "Music",
-    icon: <FaMusic aria-hidden="true" />,
+    icon: "🎵",
     component: () => import("@/components/apps/music"),
     defaultSize: { width: 440, height: 560 },
     minSize: { width: 340, height: 420 },
@@ -103,7 +86,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "sketchbook",
     title: "Sketchbook",
-    icon: <FaPenNib aria-hidden="true" />,
+    icon: "🖼️",
     component: () => import("@/components/apps/sketchbook"),
     defaultSize: { width: 680, height: 560 },
     minSize: { width: 400, height: 320 },
@@ -113,7 +96,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "reels",
     title: "Reels",
-    icon: <FaFilm aria-hidden="true" />,
+    icon: "🎬",
     component: () => import("@/components/apps/reels"),
     defaultSize: { width: 680, height: 560 },
     minSize: { width: 400, height: 320 },
@@ -123,7 +106,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "paint",
     title: "Paint",
-    icon: <FaPalette aria-hidden="true" />,
+    icon: "🎨",
     component: () => import("@/components/apps/paint"),
     defaultSize: { width: 640, height: 520 },
     minSize: { width: 400, height: 360 },
@@ -132,7 +115,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "collab",
     title: "Collab With Me",
-    icon: <FaHandshake aria-hidden="true" />,
+    icon: "🤝",
     component: () => import("@/components/apps/collab"),
     defaultSize: { width: 480, height: 520 },
     minSize: { width: 320, height: 400 },
@@ -142,7 +125,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "gallery",
     title: "Visitors' Gallery",
-    icon: <FaEnvelopeOpenText aria-hidden="true" />,
+    icon: "💌",
     component: () => import("@/components/apps/gallery"),
     defaultSize: { width: 720, height: 560 },
     minSize: { width: 400, height: 320 },
@@ -151,7 +134,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "browser",
     title: "Browser",
-    icon: <FaGlobe aria-hidden="true" />,
+    icon: "🌐",
     component: () => import("@/components/apps/browser"),
     defaultSize: { width: 720, height: 560 },
     minSize: { width: 400, height: 320 },
@@ -160,7 +143,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "terminal",
     title: "Terminal",
-    icon: <FaTerminal aria-hidden="true" />,
+    icon: "⌨️",
     component: () => import("@/components/apps/terminal"),
     defaultSize: { width: 600, height: 420 },
     minSize: { width: 360, height: 280 },
@@ -169,8 +152,6 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "files",
     title: "Files",
-    // Kept as an emoji at the owner's request (2027-01-01) — every other
-    // app icon is a react-icon, this one alone stays the folder emoji.
     icon: "📁",
     component: () => import("@/components/apps/files"),
     defaultSize: { width: 560, height: 440 },
@@ -183,7 +164,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   {
     id: "settings",
     title: "Settings",
-    icon: <FaCog aria-hidden="true" />,
+    icon: "⚙️",
     component: () => import("@/components/apps/settings"),
     defaultSize: { width: 480, height: 480 },
     minSize: { width: 340, height: 360 },

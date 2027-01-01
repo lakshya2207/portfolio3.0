@@ -46,7 +46,10 @@ body {
   --os-selection: #e5e7ff;
   --os-accent: #3b4de0;
   --os-accent-fg: #ffffff;
-  --os-wallpaper: url("/images/wallpaper-ascii.jpg");
+  /* Boot/lock screens (pre-sign-in) and the desktop/mobile home (post-sign-in)
+     use different wallpapers, so each gets its own variable. */
+  --os-wallpaper-lock: url("/images/wallpaper-panes.jpg");
+  --os-wallpaper-home: url("/images/wallpaper-ascii.jpg");
 }
 
 [data-theme="panes"].dark {
@@ -58,14 +61,13 @@ body {
   --os-selection: #2a2f66;
   --os-accent: #7b8aff;
   --os-accent-fg: #101018;
-  /* The photo is already near-black, so a lighter overlay than before is
-     enough to keep it readable behind Panes' frosted-glass surfaces. */
-  --os-wallpaper: linear-gradient(
-      0deg,
-      rgba(8, 8, 16, 0.35),
-      rgba(8, 8, 16, 0.35)
-    ),
-    url("/images/wallpaper-ascii.jpg");
+  --os-wallpaper-lock:
+    linear-gradient(0deg, rgba(8, 8, 16, 0.7), rgba(8, 8, 16, 0.7)),
+    url("/images/wallpaper-panes.jpg");
+  /* The ASCII photo is already near-black, so a lighter overlay than the
+     lock wallpaper's is enough to keep it readable behind Panes' frosted
+     -glass surfaces. */
+  --os-wallpaper-home: url("/images/wallpaper-ascii.jpg");
 }
 
 /* Unlike a button, a browser shows a text input's default focus outline on
@@ -119,12 +121,13 @@ select:focus {
   --os-selection: #ffe1ad;
   --os-accent: #c76a3b;
   --os-accent-fg: #fffaf3;
-  --os-wallpaper: linear-gradient(
+  --os-wallpaper-lock: linear-gradient(
     180deg,
     #fde3bd 0%,
     #f6ecd9 55%,
     #ecefd9 100%
   );
+  --os-wallpaper-home: var(--os-wallpaper-lock);
 }
 
 [data-theme="orchard"].dark {
@@ -136,5 +139,6 @@ select:focus {
   --os-selection: #4a3317;
   --os-accent: #e08a4f;
   --os-accent-fg: #221505;
-  --os-wallpaper: linear-gradient(180deg, #1d1510 0%, #241b12 100%);
+  --os-wallpaper-lock: linear-gradient(180deg, #1d1510 0%, #241b12 100%);
+  --os-wallpaper-home: var(--os-wallpaper-lock);
 }

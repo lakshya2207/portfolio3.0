@@ -19,7 +19,7 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
   }, [onDone]);
 
   return (
-    <div className="flex h-dvh w-dvw items-center justify-center bg-[image:var(--os-wallpaper)] bg-cover bg-center bg-no-repeat">
+    <div className="flex h-dvh w-dvw items-center justify-center bg-[image:var(--os-wallpaper-lock)] bg-cover bg-center bg-no-repeat">
       <AiOutlineLoading3Quarters
         aria-hidden="true"
         className="h-8 w-8 animate-spin text-[var(--os-fg-muted)] reduce-motion:animate-none"
