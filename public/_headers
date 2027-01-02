@@ -2,3 +2,11 @@
 # https://opennext.js.org/cloudflare/caching#static-assets-caching
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+
+# Wallpapers/avatar under public/images. Unlike _next/static, these
+# filenames aren't content-hashed, so no `immutable` here: a week-long
+# cache still lets a swapped image (e.g. a new wallpaper) reach everyone
+# within a week instead of being stuck forever for anyone who already
+# cached it.
+/images/*
+  Cache-Control: public,max-age=604800
