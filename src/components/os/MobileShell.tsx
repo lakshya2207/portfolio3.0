@@ -40,7 +40,10 @@ export function MobileShell() {
             <span aria-hidden="true">{currentApp.icon}</span> {currentApp.title}
           </span>
         </div>
-        <div className="flex-1 overflow-auto" style={{ touchAction: "pan-y" }}>
+        <div
+          className="flex-1 overflow-auto bg-[var(--os-surface)]"
+          style={{ touchAction: "pan-y" }}
+        >
           <AppErrorBoundary appTitle={currentApp.title}>
             <Suspense fallback={<AppSkeleton />}>
               <LazyApp windowId={current.id} />
