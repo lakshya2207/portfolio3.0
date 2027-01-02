@@ -18,7 +18,7 @@ export function DesktopIcon({
       className="flex h-24 w-20 flex-col items-center gap-1 rounded p-1 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
       style={{
         backgroundColor: selected
-          ? "color-mix(in srgb, var(--os-selection) 50%, transparent)"
+          ? "color-mix(in srgb, var(--os-selection) var(--os-selection-alpha), transparent)"
           : "transparent",
       }}
       onPointerUp={(e) => {

@@ -44,6 +44,10 @@ body {
   --os-fg: #18181b;
   --os-fg-muted: #6b6b76;
   --os-selection: #e5e7ff;
+  /* Light mode's selection tint reads as a much harder block against a
+     white surface than the same tint does in dark mode, so it gets a
+     lower alpha here (see DesktopIcon.tsx's color-mix). */
+  --os-selection-alpha: 25%;
   --os-accent: #3b4de0;
   --os-accent-fg: #ffffff;
   /* Boot/lock screens (pre-sign-in) and the desktop/mobile home (post-sign-in)
@@ -59,6 +63,7 @@ body {
   --os-fg: #f1f1f4;
   --os-fg-muted: #a1a1ab;
   --os-selection: #2a2f66;
+  --os-selection-alpha: 50%;
   --os-accent: #7b8aff;
   --os-accent-fg: #101018;
   --os-wallpaper-lock:
@@ -121,6 +126,7 @@ select:focus {
   --os-fg: #3a2e1f;
   --os-fg-muted: #8a7a5f;
   --os-selection: #ffe1ad;
+  --os-selection-alpha: 25%;
   --os-accent: #c76a3b;
   --os-accent-fg: #fffaf3;
   --os-wallpaper-lock: linear-gradient(
@@ -139,6 +145,7 @@ select:focus {
   --os-fg: #f3e8d6;
   --os-fg-muted: #b7a483;
   --os-selection: #4a3317;
+  --os-selection-alpha: 50%;
   --os-accent: #e08a4f;
   --os-accent-fg: #221505;
   --os-wallpaper-lock: linear-gradient(180deg, #1d1510 0%, #241b12 100%);
