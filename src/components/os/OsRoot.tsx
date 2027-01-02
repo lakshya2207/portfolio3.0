@@ -80,11 +80,23 @@ export function OsRoot({ deepLinkAppId }: { deepLinkAppId?: string }) {
   // calls setSignedIn(true), but that update lands in a later render, not
   // this one), so without this guard a fresh deep link would bounce straight
   // back to the lock screen instead of staying on the desktop.
+  //
+  // The reverse case below fixes a real bug: zustand's persist middleware
+  // always rehydrates from localStorage asynchronously (one or more
+  // microtask ticks, even though localStorage itself is synchronous — see
+  // persist()'s `toThenable(...).then(...)` chain), so the mount effect
+  // above can read a stale `hasSignedIn: false` on a same-session reload and
+  // send an already-signed-in visitor to "lock". Once rehydration finishes a
+  // moment later and `hasSignedIn` flips to its real, persisted `true`, this
+  // effect re-fires and corrects "lock" back to "desktop" instead of leaving
+  // the visitor stuck on the lock screen until they sign in again.
   useEffect(() => {
     if (deepLinkAppId) return;
     if (phase === "desktop" && !hasSignedIn) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setPhase("lock");
+    } else if (phase === "lock" && hasSignedIn) {
+      setPhase("desktop");
     }
   }, [phase, hasSignedIn, deepLinkAppId]);
 
