@@ -38,7 +38,7 @@ export function TopBar() {
   return (
     <div
       ref={barRef}
-      className="absolute inset-x-0 top-0 z-[1000] flex h-8 items-center justify-between gap-2 border-b border-[var(--os-border)] bg-[var(--os-surface)]/90 px-3 shadow-sm backdrop-blur-md"
+      className="absolute inset-x-0 top-0 z-[1000] flex h-8 items-center justify-between gap-2 border-b border-[var(--os-border)] bg-[var(--os-surface)]/80 px-3 shadow-sm backdrop-blur-md"
     >
       {menuOpen && (
         <StartMenu

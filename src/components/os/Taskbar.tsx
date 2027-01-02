@@ -114,7 +114,7 @@ export function Taskbar() {
   return (
     <div
       ref={taskbarRef}
-      className="absolute inset-x-0 bottom-0 z-[1000] flex h-12 items-center gap-1 border-t border-[var(--os-border)] bg-[var(--os-surface)]/90 px-2 shadow-[0_-2px_12px_rgba(0,0,0,0.08)] backdrop-blur-md"
+      className="absolute inset-x-0 bottom-0 z-[1000] flex h-12 items-center gap-1 border-t border-[var(--os-border)] bg-[var(--os-surface)]/80 px-2 shadow-[0_-2px_12px_rgba(0,0,0,0.08)] backdrop-blur-md"
     >
       {startOpen && <StartMenu onClose={() => setStartOpen(false)} />}
       <button
