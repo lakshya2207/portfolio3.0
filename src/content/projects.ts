@@ -32,8 +32,7 @@ export const projects: Project[] = [
     category: "main",
     oneLiner:
       "Search a product once and see the same item across stores with current prices, plus an outfit builder.",
-    // TODO_OWNER: when did you build this?
-    builtAt: "TODO_OWNER",
+    builtAt: "Ongoing",
     cover: "/projects/shopthumb/home.jpg",
     tech: [
       "Next.js",
