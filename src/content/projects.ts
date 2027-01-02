@@ -34,7 +34,7 @@ export const projects: Project[] = [
       "Search a product once and see the same item across stores with current prices, plus an outfit builder.",
     // TODO_OWNER: when did you build this?
     builtAt: "TODO_OWNER",
-    cover: "/projects/shopthumb/cover.png",
+    cover: "/projects/shopthumb/home.jpg",
     tech: [
       "Next.js",
       "Node.js",
@@ -64,7 +64,10 @@ export const projects: Project[] = [
     // confirm this still reads right, you flagged the original as a guess.
     hardThing:
       "Grouping the same product listed under different names, photos, and stores into one item was the core challenge. I iterated through color identification and image segmentation, sentence-transformer and Hugging Face embedding models, and custom rule-based matching on price, name, and brand, before generative models (Gemini, GPT, Claude) got the matching to about 90% accuracy \u2014 for example, correctly deciding when two differently-named listings are really the same product.",
-    screenshots: [],
+    screenshots: [
+      "/projects/shopthumb/home.jpg",
+      "/projects/shopthumb/create-a-look.jpg",
+    ],
   },
   {
     slug: "connectify",
@@ -72,9 +75,8 @@ export const projects: Project[] = [
     category: "main",
     oneLiner:
       "A music-based social platform that connects people through shared listening habits.",
-    // TODO_OWNER: when did you build this?
-    builtAt: "TODO_OWNER",
-    cover: "/projects/connectify/cover.png",
+    builtAt: "2025",
+    cover: "/projects/connectify/dashboard.jpg",
     tech: ["MERN", "Spotify API", "AWS S3", "Socket.IO", "JWT", "Nodemailer"],
     // TODO_OWNER: no demo/source link was given for this one — add one if it's live or public.
     problem: "TODO_OWNER",
@@ -86,7 +88,11 @@ export const projects: Project[] = [
     // for readability; confirm it reads right.
     hardThing:
       "This was my first Express.js backend, so early syntax errors were a real learning curve. Vercel doesn't support WebSockets, so I moved the real-time chat to Render instead. I also set up and learned AWS S3 storage and billing from scratch, and the Spotify integration kept returning blank data because its access tokens expire \u2014 reading the docs closely to understand refresh tokens, then debugging with logging, fixed it.",
-    screenshots: [],
+    screenshots: [
+      "/projects/connectify/dashboard.jpg",
+      "/projects/connectify/login.jpg",
+      "/projects/connectify/matches.jpg",
+    ],
   },
   {
     slug: "ai-bhajan-player",
@@ -94,9 +100,8 @@ export const projects: Project[] = [
     category: "experiments",
     oneLiner:
       "A music app that uses AI to classify bhajans by raga and time of day and plays what suits the moment.",
-    // TODO_OWNER: when did you build this?
-    builtAt: "TODO_OWNER",
-    cover: "/projects/ai-bhajan-player/cover.png",
+    builtAt: "2026",
+    cover: "/projects/ai-bhajan-player/landing.jpg",
     tech: ["Next.js", "LLM-based classification"],
     demoUrl: "https://music-maala.vercel.app/",
     problem:
@@ -106,15 +111,17 @@ export const projects: Project[] = [
     stack: ["Next.js", "LLM-based classification"],
     hardThing:
       "Sorting bhajans into the traditional eight time-of-day categories (pahars) turned out not to be reliably solvable: every attempt at AI-based classification gave inconsistent placements, and I concluded the devotional theme of most bhajans is genuinely timeless rather than tied to a specific hour, so the premise itself didn't hold up as cleanly as I expected.",
-    screenshots: [],
+    screenshots: [
+      "/projects/ai-bhajan-player/landing.jpg",
+      "/projects/ai-bhajan-player/player.jpg",
+    ],
   },
   {
     slug: "portfolio-2",
     name: "Portfolio 2.0",
     category: "practice",
     oneLiner: "A portfolio shaped like a Windows desktop.",
-    // TODO_OWNER: when did you build this?
-    builtAt: "TODO_OWNER",
+    builtAt: "2024",
     cover: "/projects/portfolio-2/cover.png",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
     demoUrl: "https://lakshyasharmaportfolio.vercel.app/",
@@ -133,8 +140,7 @@ export const projects: Project[] = [
     category: "practice",
     oneLiner:
       "A Python desktop GUI with four image utilities: duplicate deleter, text extractor, QR-code scanner, and compressor.",
-    // TODO_OWNER: when did you build this?
-    builtAt: "TODO_OWNER",
+    builtAt: "2023",
     cover: "/projects/smart-image-utility-system/cover.png",
     tech: ["Python", "Tkinter GUI", "Pillow", "OCR"],
     // TODO_OWNER: the screenshot you shared shows "Source Code" and "Demo"
@@ -152,9 +158,8 @@ export const projects: Project[] = [
     category: "practice",
     oneLiner:
       "A B2B sales product built from scratch at ERPDaddy and sold to 8\u201310 customers.",
-    // TODO_OWNER: when did you build this?
-    builtAt: "TODO_OWNER",
-    cover: "/projects/uniqgrow/cover.png",
+    builtAt: "2025",
+    cover: "/projects/uniqgrow/cover.jpg",
     tech: [
       "MERN",
       "Strapi",
@@ -168,7 +173,7 @@ export const projects: Project[] = [
       "Secure REST APIs and MERN apps with React, MongoDB, and Strapi, integrating Facebook, Instagram, and Google Sheets.",
     stack: ["MERN", "Strapi", "REST APIs"],
     hardThing: "TODO_OWNER",
-    screenshots: [],
+    screenshots: ["/projects/uniqgrow/cover.jpg"],
   },
 ];
 
