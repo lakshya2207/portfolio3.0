@@ -33,7 +33,7 @@ export function MobileShell() {
             type="button"
             onClick={() => minimise(current.id)}
             aria-label="Back to home"
-            className="flex h-11 min-w-11 items-center justify-center gap-1.5 rounded bg-black/10 px-3 text-sm text-[var(--os-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
+            className="flex h-11 min-w-11 items-center justify-center gap-1.5 bg-black/5 px-3 text-sm text-[var(--os-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
           >
             <FaArrowLeft aria-hidden="true" />
             Back
