@@ -29,7 +29,7 @@ export default function ProjectsApp() {
                   <img
                     src={project.cover}
                     alt=""
-                    className="h-32 w-full rounded-md bg-[var(--os-surface-2)] object-cover"
+                    className="aspect-video w-full rounded-md bg-[var(--os-surface-2)] object-cover"
                   />
                   <div>
                     <div className="flex items-baseline justify-between gap-2">

@@ -122,7 +122,7 @@ export const projects: Project[] = [
     category: "practice",
     oneLiner: "A portfolio shaped like a Windows desktop.",
     builtAt: "2024",
-    cover: "/projects/portfolio-2/cover.png",
+    cover: "/projects/portfolio-2/cover.jpg",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
     demoUrl: "https://lakshyasharmaportfolio.vercel.app/",
     // TODO_OWNER: AGENTS.md names "Portfoliofrontend"/"portfoliobackend" as
@@ -133,7 +133,7 @@ export const projects: Project[] = [
     whatIBuilt: "A personal portfolio site styled as a Windows-like desktop.",
     stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
     hardThing: "TODO_OWNER",
-    screenshots: [],
+    screenshots: ["/projects/portfolio-2/cover.jpg"],
   },
   {
     slug: "smart-image-utility-system",
@@ -142,7 +142,7 @@ export const projects: Project[] = [
     oneLiner:
       "A Python desktop GUI with four image utilities: duplicate deleter, text extractor, QR-code scanner, and compressor.",
     builtAt: "2023",
-    cover: "/projects/smart-image-utility-system/cover.png",
+    cover: "/projects/smart-image-utility-system/cover.jpg",
     tech: ["Python", "Tkinter GUI", "Pillow", "OCR"],
     problem:
       "Recurring, annoying problems I kept running into myself \u2014 duplicate photos cluttering folders, scanning QR codes, compressing images \u2014 didn't have easy off-the-shelf tools for them at the time, so I built my own.",
@@ -153,7 +153,7 @@ export const projects: Project[] = [
       "Catching duplicates reliably: the deleter compares actual image content, not filenames, so two copies of the same photo saved under different names still get detected and one deleted.",
     // TODO_OWNER: the screenshot you shared shows "Source Code" and "Demo"
     // links but not the actual URLs — send those over and I'll wire them up.
-    screenshots: ["/projects/smart-image-utility-system/cover.png"],
+    screenshots: ["/projects/smart-image-utility-system/cover.jpg"],
   },
   {
     slug: "uniqgrow",

@@ -109,13 +109,17 @@ export default async function ProjectPage({
             Screenshots
           </h2>
           {project.screenshots.map((src) => (
-            // eslint-disable-next-line @next/next/no-img-element -- small local asset; next/image's optimizer needs sharp, unavailable in this Cloudflare Workers build.
-            <img
+            <div
               key={src}
-              src={src}
-              alt={`${project.name} screenshot`}
-              className="w-full rounded-lg border border-[var(--os-border)]"
-            />
+              className="aspect-video w-full overflow-hidden rounded-lg border border-[var(--os-border)] bg-[var(--os-surface-2)]"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- small local asset; next/image's optimizer needs sharp, unavailable in this Cloudflare Workers build. */}
+              <img
+                src={src}
+                alt={`${project.name} screenshot`}
+                className="h-full w-full object-contain"
+              />
+            </div>
           ))}
         </section>
       )}
