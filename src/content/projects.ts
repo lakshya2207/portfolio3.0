@@ -75,7 +75,7 @@ export const projects: Project[] = [
     oneLiner:
       "A music-based social platform that connects people through shared listening habits.",
     builtAt: "2025",
-    cover: "/projects/connectify/dashboard.jpg",
+    cover: "/projects/connectify/login.jpg",
     tech: ["MERN", "Spotify API", "AWS S3", "Socket.IO", "JWT", "Nodemailer"],
     problem:
       "Moving somewhere new \u2014 a school, college, or job \u2014 means not knowing who you'll meet or who's worth befriending. Music is something people already bond over, so Connectify matches people by shared Spotify listening habits (the name: \"Connect\" + \"Spotify\").",
