@@ -7,6 +7,8 @@ import {
   DRAWING_WIDTH,
   POSTCARD_ACCENT_IDS,
   POSTCARD_ACCENTS,
+  POSTCARD_FONT_IDS,
+  POSTCARD_FONTS,
   postcardSubmissionSchema,
 } from "@/lib/schemas/postcard";
 import { Canvas } from "./Canvas";
@@ -57,6 +59,7 @@ export function PostcardComposer({ onDone }: { onDone: () => void }) {
       message: draft.message,
       link: draft.link,
       accentColor: draft.accentColor,
+      font: draft.font,
       drawing,
       honeypot,
       turnstileToken,
@@ -155,41 +158,121 @@ export function PostcardComposer({ onDone }: { onDone: () => void }) {
 
       {step === "write" && (
         <div className="flex flex-1 flex-col gap-3">
-          <label className="flex flex-col gap-1 text-sm">
-            Your name
-            <input
-              value={draft.name}
-              maxLength={40}
-              onChange={(e) =>
-                setDraft((d) => ({ ...d, name: e.target.value }))
-              }
-              className="rounded-md border border-[var(--os-border)] bg-[var(--os-surface)] px-3 py-2 text-[var(--os-fg)]"
+          <div
+            className="relative flex min-h-0 flex-1 overflow-hidden rounded-md border border-[var(--os-border)] shadow-sm"
+            style={{
+              backgroundColor: POSTCARD_ACCENTS[draft.accentColor].bg,
+              color: POSTCARD_ACCENTS[draft.accentColor].fg,
+            }}
+          >
+            <div
+              className="flex min-w-0 flex-1 flex-col gap-3 p-4"
+              style={{ fontFamily: `var(${POSTCARD_FONTS[draft.font].cssVar})` }}
+            >
+              <label className="flex min-h-0 flex-1 flex-col">
+                <span className="sr-only">Message</span>
+                <textarea
+                  value={draft.message}
+                  maxLength={240}
+                  onChange={(e) =>
+                    setDraft((d) => ({ ...d, message: e.target.value }))
+                  }
+                  placeholder="Say hi, leave a thought, or tell me what you liked…"
+                  style={{
+                    backgroundImage:
+                      "repeating-linear-gradient(to bottom, transparent, transparent 2.4rem, color-mix(in srgb, currentColor 30%, transparent) 2.4rem, color-mix(in srgb, currentColor 30%, transparent) calc(2.4rem + 1px))",
+                  }}
+                  className="h-full w-full resize-none bg-transparent text-xl leading-[2.4rem] outline-none placeholder:opacity-60"
+                />
+              </label>
+              <div
+                className="flex gap-4 border-t pt-2"
+                style={{
+                  borderColor:
+                    "color-mix(in srgb, currentColor 30%, transparent)",
+                }}
+              >
+                <label className="flex min-w-0 flex-1 flex-col gap-0.5 text-xs">
+                  <span className="opacity-70">your name</span>
+                  <input
+                    value={draft.name}
+                    maxLength={40}
+                    onChange={(e) =>
+                      setDraft((d) => ({ ...d, name: e.target.value }))
+                    }
+                    style={{
+                      borderColor:
+                        "color-mix(in srgb, currentColor 40%, transparent)",
+                    }}
+                    className="border-b bg-transparent pb-0.5 text-lg outline-none"
+                  />
+                </label>
+                <label className="flex min-w-0 flex-1 flex-col gap-0.5 text-xs">
+                  <span className="opacity-70">link (optional)</span>
+                  <input
+                    value={draft.link}
+                    onChange={(e) =>
+                      setDraft((d) => ({ ...d, link: e.target.value }))
+                    }
+                    placeholder="https://..."
+                    style={{
+                      borderColor:
+                        "color-mix(in srgb, currentColor 40%, transparent)",
+                    }}
+                    className="border-b bg-transparent pb-0.5 text-lg outline-none placeholder:opacity-50"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div
+              className="w-px shrink-0"
+              style={{
+                backgroundColor:
+                  "color-mix(in srgb, currentColor 30%, transparent)",
+              }}
             />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Message
-            <textarea
-              value={draft.message}
-              maxLength={240}
-              rows={4}
-              onChange={(e) =>
-                setDraft((d) => ({ ...d, message: e.target.value }))
-              }
-              className="resize-none rounded-md border border-[var(--os-border)] bg-[var(--os-surface)] px-3 py-2 text-[var(--os-fg)]"
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Link (optional, https only)
-            <input
-              value={draft.link}
-              onChange={(e) =>
-                setDraft((d) => ({ ...d, link: e.target.value }))
-              }
-              placeholder="https://..."
-              className="rounded-md border border-[var(--os-border)] bg-[var(--os-surface)] px-3 py-2 text-[var(--os-fg)]"
-            />
-          </label>
-          <fieldset className="flex flex-col gap-1.5 text-sm">
+
+            <div className="flex w-16 shrink-0 flex-col items-center justify-center p-3">
+              <div
+                aria-hidden="true"
+                className="flex h-16 w-14 rotate-3 items-center justify-center rounded-sm border-2 border-dashed text-2xl"
+                style={{
+                  borderColor:
+                    "color-mix(in srgb, currentColor 50%, transparent)",
+                }}
+              >
+                ✉️
+              </div>
+            </div>
+          </div>
+          <fieldset className="flex flex-col gap-1.5 text-sm text-[var(--os-fg)]">
+            <legend>Handwriting style</legend>
+            <div className="flex flex-wrap gap-2">
+              {POSTCARD_FONT_IDS.map((id) => {
+                const font = POSTCARD_FONTS[id];
+                const selected = draft.font === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={selected}
+                    title={font.label}
+                    onClick={() => setDraft((d) => ({ ...d, font: id }))}
+                    style={{ fontFamily: `var(${font.cssVar})` }}
+                    className={`rounded-md border px-3 py-1 text-lg ${
+                      selected
+                        ? "border-[var(--os-accent)] bg-[var(--os-accent)]/10"
+                        : "border-[var(--os-border)]"
+                    }`}
+                  >
+                    Aa
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+          <fieldset className="flex flex-col gap-1.5 text-sm text-[var(--os-fg)]">
             <legend>Card color</legend>
             <div className="flex flex-wrap gap-2">
               {POSTCARD_ACCENT_IDS.map((id) => {
@@ -264,8 +347,9 @@ export function PostcardComposer({ onDone }: { onDone: () => void }) {
             style={{
               backgroundColor: POSTCARD_ACCENTS[draft.accentColor].bg,
               color: POSTCARD_ACCENTS[draft.accentColor].fg,
+              fontFamily: `var(${POSTCARD_FONTS[draft.font].cssVar})`,
             }}
-            className="rounded-md border border-[var(--os-border)] p-3 text-sm"
+            className="rounded-md border border-[var(--os-border)] p-3 text-base"
           >
             <p className="font-medium">{draft.name}</p>
             <p>{draft.message}</p>
@@ -317,7 +401,7 @@ export function PostcardComposer({ onDone }: { onDone: () => void }) {
               disabled={step === "sending" || turnstileToken.length === 0}
               className="rounded-md bg-[var(--os-accent)] px-4 py-2 text-sm text-[var(--os-accent-fg)] disabled:opacity-40"
             >
-              {step === "sending" ? "Sending…" : "Send"}
+              {step === "sending" ? "Posting…" : "Post"}
             </button>
           </div>
         </div>

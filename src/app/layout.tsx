@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Caveat,
+  Geist,
+  Geist_Mono,
+  Kalam,
+  Patrick_Hand,
+  Shadows_Into_Light,
+} from "next/font/google";
 import { ThemeSync } from "@/components/os/ThemeSync";
 import { profile } from "@/content/profile";
 import { SITE_URL } from "@/lib/site";
@@ -12,6 +19,26 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+// A small set of handwriting-style fonts for the Visitors' Gallery postcard
+// composer's write step (SRS 7.11-adjacent — a cosmetic touch, not new
+// copy). Mapped to css vars by id in POSTCARD_FONTS (src/lib/schemas/postcard.ts).
+const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"] });
+const patrickHand = Patrick_Hand({
+  variable: "--font-patrick",
+  weight: "400",
+  subsets: ["latin"],
+});
+const kalam = Kalam({
+  variable: "--font-kalam",
+  weight: "400",
+  subsets: ["latin"],
+});
+const shadowsIntoLight = Shadows_Into_Light({
+  variable: "--font-shadows",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -44,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme="panes"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} ${patrickHand.variable} ${kalam.variable} ${shadowsIntoLight.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {/* JSON-LD has to be rendered as a literal <script> body; the

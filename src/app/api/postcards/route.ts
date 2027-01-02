@@ -3,6 +3,7 @@ import { notifyOwnerOfNewPostcard } from "@/lib/email";
 import { getClientIp, hashIp, isRateLimited } from "@/lib/rate-limit";
 import {
   DEFAULT_POSTCARD_ACCENT,
+  DEFAULT_POSTCARD_FONT,
   postcardSubmissionSchema,
   type Postcard,
 } from "@/lib/schemas/postcard";
@@ -36,6 +37,7 @@ export async function GET(request: Request) {
     // Postcards written before this field existed still resolve to a real
     // palette color — never "none".
     accentColor: doc.accentColor ?? DEFAULT_POSTCARD_ACCENT,
+    font: doc.font ?? DEFAULT_POSTCARD_FONT,
     drawing: doc.drawing,
     featured: doc.featured,
     createdAt: new Date(doc.createdAt).toISOString(),
@@ -90,6 +92,7 @@ export async function POST(request: Request) {
       message: data.message,
       link: data.link || undefined,
       accentColor: data.accentColor,
+      font: data.font,
       drawing: data.drawing,
       // Turnstile having passed is the only gate: the owner would rather see
       // it live immediately and delete it later than sit behind a review

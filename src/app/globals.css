@@ -113,6 +113,28 @@ select:focus {
   animation: none;
 }
 
+/* GalleryWidget's auto-play: the card's key changes when it advances to
+   the next postcard, remounting this element, so the animation replays on
+   every slide rather than only once. */
+@keyframes os-card-slide-in {
+  from {
+    transform: translateX(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.os-card-slide-in {
+  animation: os-card-slide-in 400ms ease-out;
+}
+
+.reduce-motion .os-card-slide-in {
+  animation: none;
+}
+
 /*
  * LakshyaOS "Orchard" theme: a top bar + floating dock instead of Panes'
  * bottom taskbar (SRS 5.3). Same original-identity rule as Panes — warm,

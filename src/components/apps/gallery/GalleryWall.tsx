@@ -1,7 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { Drawing, PostcardAccentId } from "@/lib/schemas/postcard";
-import { POSTCARD_ACCENTS } from "@/lib/schemas/postcard";
+import type {
+  Drawing,
+  PostcardAccentId,
+  PostcardFontId,
+} from "@/lib/schemas/postcard";
+import { POSTCARD_ACCENTS, POSTCARD_FONTS } from "@/lib/schemas/postcard";
 import { PostcardArt } from "./PostcardArt";
 
 export interface PublicPostcard {
@@ -10,6 +14,7 @@ export interface PublicPostcard {
   message: string;
   link?: string;
   accentColor: PostcardAccentId;
+  font: PostcardFontId;
   drawing: Drawing;
   featured: boolean;
   createdAt: string;
@@ -43,8 +48,9 @@ function PostcardCard({ postcard }: { postcard: PublicPostcard }) {
           style={{
             backgroundColor: POSTCARD_ACCENTS[postcard.accentColor].bg,
             color: POSTCARD_ACCENTS[postcard.accentColor].fg,
+            fontFamily: `var(${POSTCARD_FONTS[postcard.font].cssVar})`,
           }}
-          className="flex h-full flex-col gap-1 p-3 text-sm"
+          className="flex h-full flex-col gap-1 p-3 text-base"
         >
           <p className="font-medium">{postcard.name}</p>
           <p className="flex-1 overflow-hidden opacity-80">

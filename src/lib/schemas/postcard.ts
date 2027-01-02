@@ -12,9 +12,11 @@ export const MAX_PAYLOAD_BYTES = 200 * 1024;
 export const STICKER_IDS = ["star", "heart", "smiley", "sparkle"] as const;
 export type StickerId = (typeof STICKER_IDS)[number];
 
-// A fixed soft-pastel palette (not a free color picker) so every postcard's
-// text side stays legible and on-brand. Required, not optional: a postcard
-// always has one of these, the first one by default.
+// A fixed soft-pastel/aesthetic palette (not a free color picker) so every
+// postcard's text side stays legible and on-brand. Required, not optional: a
+// postcard always has one of these, the first one by default. Each entry's
+// `fg` is a pre-picked, hand-checked-for-contrast default text color for
+// that background — not something a visitor chooses separately.
 export const POSTCARD_ACCENT_IDS = [
   "peach",
   "mint",
@@ -22,6 +24,12 @@ export const POSTCARD_ACCENT_IDS = [
   "lavender",
   "butter",
   "blush",
+  "terracotta",
+  "sage",
+  "slate",
+  "clay",
+  "olive",
+  "mauve",
 ] as const;
 export type PostcardAccentId = (typeof POSTCARD_ACCENT_IDS)[number];
 
@@ -35,9 +43,34 @@ export const POSTCARD_ACCENTS: Record<
   lavender: { label: "Lavender", bg: "#e6dff7", fg: "#4a3a70" },
   butter: { label: "Butter", bg: "#fbf3d9", fg: "#6b5a1e" },
   blush: { label: "Blush", bg: "#f7d9e8", fg: "#6e2f4d" },
+  // Muted, dominant "aesthetic" tones rather than soft pastels.
+  terracotta: { label: "Terracotta", bg: "#e3b8a0", fg: "#5c2e18" },
+  sage: { label: "Sage", bg: "#c9d4b8", fg: "#39432a" },
+  slate: { label: "Slate", bg: "#c2d1da", fg: "#293b44" },
+  clay: { label: "Clay", bg: "#ddbdae", fg: "#522f23" },
+  olive: { label: "Olive", bg: "#d4d6a8", fg: "#454a22" },
+  mauve: { label: "Mauve", bg: "#d4bccb", fg: "#482c3f" },
 };
 
 export const DEFAULT_POSTCARD_ACCENT: PostcardAccentId = "peach";
+
+// A small set of handwriting-style fonts, loaded once in layout.tsx as CSS
+// variables, so the write step's text can look hand-penned rather than all
+// looking like the same cursive everywhere.
+export const POSTCARD_FONT_IDS = ["caveat", "patrick", "kalam", "shadows"] as const;
+export type PostcardFontId = (typeof POSTCARD_FONT_IDS)[number];
+
+export const POSTCARD_FONTS: Record<
+  PostcardFontId,
+  { label: string; cssVar: string }
+> = {
+  caveat: { label: "Caveat", cssVar: "--font-caveat" },
+  patrick: { label: "Patrick Hand", cssVar: "--font-patrick" },
+  kalam: { label: "Kalam", cssVar: "--font-kalam" },
+  shadows: { label: "Shadows Into Light", cssVar: "--font-shadows" },
+};
+
+export const DEFAULT_POSTCARD_FONT: PostcardFontId = "caveat";
 
 const hexColor = z
   .string()
@@ -104,6 +137,9 @@ export const postcardSubmissionSchema = z.object({
   message: z.string().trim().min(1).max(240),
   link: z.union([httpsUrl, z.literal("")]).optional(),
   accentColor: z.enum(POSTCARD_ACCENT_IDS),
+  // Optional with a default so postcards submitted before this field existed
+  // (and any test fixture that predates it) still parse.
+  font: z.enum(POSTCARD_FONT_IDS).default(DEFAULT_POSTCARD_FONT),
   drawing: drawingSchema,
   // Anti-spam: a real visitor never fills this in; a bot usually does.
   // Checked by the submit handler, not treated as a validation error here,
@@ -123,6 +159,7 @@ export interface Postcard {
   message: string;
   link?: string;
   accentColor: PostcardAccentId;
+  font: PostcardFontId;
   drawing: Drawing;
   status: PostcardStatus;
   featured: boolean;
