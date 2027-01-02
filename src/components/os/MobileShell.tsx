@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
+import { FaArrowLeft } from "react-icons/fa";
 import { getApp, getDesktopApps, LAZY_APP_COMPONENTS } from "@/lib/os/registry";
 import { useWindowStore } from "@/lib/os/window-store";
 import { AppErrorBoundary } from "@/components/os/ErrorBoundary";
@@ -32,9 +33,10 @@ export function MobileShell() {
             type="button"
             onClick={() => minimise(current.id)}
             aria-label="Back to home"
-            className="flex h-11 min-w-11 items-center justify-center rounded px-2 text-sm text-[var(--os-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
+            className="flex h-11 min-w-11 items-center justify-center gap-1.5 rounded bg-black/10 px-3 text-sm text-[var(--os-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--os-accent)]"
           >
-            &larr; Back
+            <FaArrowLeft aria-hidden="true" />
+            Back
           </button>
           <span className="truncate text-sm font-medium text-[var(--os-fg)]">
             <span aria-hidden="true">{currentApp.icon}</span> {currentApp.title}
