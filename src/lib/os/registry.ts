@@ -119,6 +119,9 @@ export const APP_REGISTRY: AppDefinition[] = [
     defaultSize: { width: 680, height: 560 },
     minSize: { width: 400, height: 320 },
     singleton: true,
+    // No real reel links exist yet (content/reels.ts is an empty
+    // TODO_OWNER array) — hidden again until there's something to show.
+    hidden: true,
   },
   {
     id: "paint",
