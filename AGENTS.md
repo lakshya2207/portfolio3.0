@@ -11,7 +11,7 @@ Full spec: `portfolio-os-srs.md`. Read it fully before starting work.
 5. Never commit secrets. Keep `.env.example` current with names only.
 6. **The public portfolio must work when the database, email and every third-party embed are down.**
 7. Do not use Microsoft or Apple logos, wallpapers, icons or system sounds. Create an original OS identity inspired by them. Only do so if the user say so.
-   - Exception, owner-authorised 2026-12-31: the taskbar Start button uses the actual Windows logo (`FaWindows` from `react-icons/fa`, in `src/components/os/Taskbar.tsx`). Everything else stays original.
+   - Exception, owner-authorised 2026-12-31 (extended 2027-01-02 to the mobile dock's Start button): the Start button uses the actual Windows logo (`FaWindows` from `react-icons/fa`, in `src/components/os/Taskbar.tsx` and `src/components/os/MobileShell.tsx`). Everything else stays original.
 8. Check official docs for the installed version before using an API. Do not rely on memory for Next.js, Tailwind, Better Auth or OpenNext.
 9. Every phase ends with `typecheck`, `lint`, `test` and `build` passing.
 10. Do not add a Co-Authored-By trailer to any commit message. (Placed here, in the permanent rule list, because the nextjs-agent-rules block below this one is rewritten by `next dev` and silently drops anything added inside it.)
