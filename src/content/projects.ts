@@ -128,6 +128,25 @@ export const projects: Project[] = [
     screenshots: [],
   },
   {
+    slug: "smart-image-utility-system",
+    name: "Smart Image Utility System",
+    category: "practice",
+    oneLiner:
+      "A Python desktop GUI with four image utilities: duplicate deleter, text extractor, QR-code scanner, and compressor.",
+    // TODO_OWNER: when did you build this?
+    builtAt: "TODO_OWNER",
+    cover: "/projects/smart-image-utility-system/cover.png",
+    tech: ["Python", "Tkinter GUI", "Pillow", "OCR"],
+    // TODO_OWNER: the screenshot you shared shows "Source Code" and "Demo"
+    // links but not the actual URLs — send those over and I'll wire them up.
+    problem: "TODO_OWNER",
+    whatIBuilt:
+      "Four standalone utilities in one Tkinter app: a duplicate-image finder/deleter, an OCR-based text extractor, a QR-code scanner, and an image compressor.",
+    stack: ["Python", "Tkinter", "Pillow", "OCR"],
+    hardThing: "TODO_OWNER",
+    screenshots: ["/projects/smart-image-utility-system/cover.png"],
+  },
+  {
     slug: "uniqgrow",
     name: "UniqGrow",
     category: "practice",
