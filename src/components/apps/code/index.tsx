@@ -39,19 +39,6 @@ function useMonacoAvailability(): MonacoState {
   return state;
 }
 
-function useIsDarkMode(): boolean {
-  const [isDark, setIsDark] = useState(false);
-  useEffect(() => {
-    const root = document.documentElement;
-    const update = () => setIsDark(root.classList.contains("dark"));
-    update();
-    const observer = new MutationObserver(update);
-    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, []);
-  return isDark;
-}
-
 function TreeView({
   nodes,
   depth,
@@ -129,7 +116,6 @@ function RepoExplorer({ repo }: { repo: FeaturedRepo }) {
   const cacheRef = useRef<Map<string, string>>(new Map());
 
   const monacoState = useMonacoAvailability();
-  const isDark = useIsDarkMode();
 
   // repo never changes under a mounted RepoExplorer — CodeApp remounts a
   // fresh one (via `key={repo.url}`) when the tab switches, so this effect
@@ -273,7 +259,9 @@ function RepoExplorer({ repo }: { repo: FeaturedRepo }) {
                 path={selectedPath}
                 language={languageForPath(selectedPath)}
                 value={content}
-                theme={isDark ? "vs-dark" : "light"}
+                // Always dark, regardless of the OS's own light/dark
+                // setting — a code editor in light mode reads poorly.
+                theme="vs-dark"
                 loading={
                   <div className="flex h-full items-center justify-center text-xs text-[var(--os-fg-muted)]">
                     Loading editor…
